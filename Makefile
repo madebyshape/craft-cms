@@ -1,4 +1,4 @@
-.PHONY: prod dev install setup clean npm-install share funnel switch-branch import-on-empty
+.PHONY: help prod dev install setup clean npm-install share funnel switch-branch import-on-empty l launch tp tableplus mp mailpit
 
 BRANCH := $(shell git rev-parse --abbrev-ref HEAD)
 PROJECT_BASE := $(shell grep -h '^name:' .ddev/config.yaml | awk '{print $$2}')
@@ -7,17 +7,28 @@ PROJECT_BASE := $(shell grep -h '^name:' .ddev/config.yaml | awk '{print $$2}')
 # Use the same flags we verified work inside DDEV.
 NPM_INSTALL_FLAGS ?= --include=optional --legacy-peer-deps
 
-prod:
+GROUPS := Setup Development Craft Database Sharing Maintenance
+
+help: ## [Setup] List all commands
+	@awk -v groups="$(GROUPS)" 'BEGIN {FS = ":.*## "; n = split(groups, g, " "); for (i = 1; i <= n; i++) order[g[i]] = i} \
+		/^[a-zA-Z_ -]+:.*## \[/ { \
+			cmd = $$1; gsub(/ /, ", ", cmd); desc = $$2; grp = desc; sub(/^\[/, "", grp); sub(/\].*/, "", grp); sub(/^\[[^]]*\] /, "", desc); \
+			if (split(desc, p, " \\| ") == 2) { cmd = cmd " " p[1]; desc = p[2] } \
+			printf "%02d\t%s\t%s\t%s\n", order[grp], grp, cmd, desc }' $(MAKEFILE_LIST) \
+	| sort -t "$$(printf '\t')" -k1,1 -k3,3 \
+	| awk -F '\t' 'BEGIN {printf "\nUsage: make <command>\n"} $$2 != last {printf "\n\033[1m%s\033[0m\n", $$2; last = $$2} {printf "  \033[36m%-26s\033[0m %s\n", $$3, $$4} END {print ""}'
+
+prod: ## [Development] Build front-end assets for production
 	ddev exec npm run build
 
-dev:
+dev: ## [Development] Start Vite dev server
 	ddev exec npm run dev
 
-start:
+start: ## [Development] Start DDEV + Vite
 	ddev start
 	ddev exec npm run dev
 
-install:
+install: ## [Setup] Full install (DDEV, Craft CMS, npm)
 	ddev start
 	ddev exec -- npm install $(NPM_INSTALL_FLAGS)
 	ddev composer install
@@ -46,7 +57,7 @@ install:
 	ddev launch; \
 	echo "Install complete 🎉"
 
-setup:
+setup: ## [Setup] Pull latest + install dependencies
 	ddev start
 	git pull
 	ddev exec -- npm install $(NPM_INSTALL_FLAGS)
@@ -55,7 +66,7 @@ setup:
 	ddev exec php craft up --interactive=0
 	ddev exec npm run dev
 
-clean:
+clean: ## [Maintenance] Reset vendor + node_modules
 	rm -rf vendor/
 	rm -rf node_modules/
 	ddev composer clear-cache
@@ -63,54 +74,54 @@ clean:
 	ddev composer install
 	ddev exec -- npm install $(NPM_INSTALL_FLAGS)
 
-clean-logs:
+clean-logs: ## [Maintenance] Clear log files
 	rm -rf storage/logs/*.log
 
-update:
+update: ## [Craft] Update Craft CMS + plugins
 	ddev exec php craft update all
 
-pull-db:
+pull-db: ## [Database] Pull remote database (Servd)
 	ddev exec php craft servd-asset-storage/local/pull-database --emptyDatabase
 
-import-db:
+import-db: ## [Database] file=... | Import a SQL dump
 ifndef file
 	$(error "file" is not set. Usage: make import-db file=path/to/dump.sql.gz)
 endif
 	ddev import-db --file=$(file)
 
-up:
+up: ## [Craft] Apply project config + migrations
 	ddev exec php craft up --interactive=0
 
-tp:
+tp tableplus: ## [Database] Open TablePlus
 	ddev tableplus
 
-l:
+l launch: ## [Development] Open site in browser
 	ddev launch
 
-keys:
+keys: ## [Setup] Generate Craft security keys
 	ddev exec php craft setup/keys
 
-update-search-index:
+update-search-index: ## [Craft] Rebuild search index
 	ddev exec php craft resave/entries --update-search-index
 
-mp:
+mp mailpit: ## [Development] Open Mailpit
 	ddev mailpit
 
-kill-vite:
+kill-vite: ## [Development] Kill Vite processes
 	@ddev exec bash -c "pkill -9 -f 'node.*vite'" 2>/dev/null || true
 	@echo "Vite processes killed"
 
-npm-install:
+npm-install: ## [Setup] Install npm packages
 	@ddev start
 	@ddev exec -- npm install $(NPM_INSTALL_FLAGS)
 
-share:
+share: ## [Sharing] Share site via Tailscale (private)
 	ddev tailscale-share
 
-funnel:
+funnel: ## [Sharing] Share site via Tailscale Funnel (public)
 	ddev tailscale-funnel
 
-switch-branch:
+switch-branch: ## [Development] <name> | Switch branch with isolated DDEV project
 	@$(eval TARGET := $(filter-out switch-branch,$(MAKECMDGOALS)))
 	@if [ -z "$(TARGET)" ]; then echo "Usage: make switch-branch <branch>"; exit 1; fi
 	@ddev describe -j 2>/dev/null | grep -q '"status":"running"' \

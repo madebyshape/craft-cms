@@ -150,29 +150,57 @@ make prod
 
 We've created a few commands to make development easier. All commands are run in your terminal:
 
-| Command                    | Description                               |
-| -------------------------- | ----------------------------------------- |
-| `make install`             | Full install (DDEV, Craft CMS, npm)       |
-| `make setup`               | Pull latest + install dependencies        |
-| `make start`               | Start DDEV + Vite                         |
-| `make dev`                 | Start Vite dev server                     |
-| `make prod`                | Build front-end assets for production     |
-| `make update`              | Update Craft CMS + plugins                |
-| `make up`                  | Apply project config + migrations         |
-| `make npm-install`         | Install npm packages                      |
-| `make keys`                | Generate Craft security keys              |
-| `make pull-db`             | Pull remote database (Servd)              |
-| `make import-db file=...`  | Import a SQL dump                         |
-| `make update-search-index` | Rebuild search index                      |
-| `make l`                   | Open site in browser                      |
-| `make tp`                  | Open TablePlus                            |
-| `make mp`                  | Open Mailpit                              |
-| `make share`               | Share site via Tailscale (private)        |
-| `make funnel`              | Share site via Tailscale Funnel (public)  |
-| `make switch-branch <name>`| Switch branch with isolated DDEV project  |
-| `make clean`               | Reset vendor + node_modules               |
-| `make clean-logs`          | Clear log files                           |
-| `make kill-vite`           | Kill Vite processes                       |
+### Setup
+
+| Command | Description |
+| --- | --- |
+| `make help` | List all commands |
+| `make install` | Full install (DDEV, Craft CMS, npm) |
+| `make keys` | Generate Craft security keys |
+| `make npm-install` | Install npm packages |
+| `make setup` | Pull latest + install dependencies |
+
+### Development
+
+| Command | Description |
+| --- | --- |
+| `make dev` | Start Vite dev server |
+| `make kill-vite` | Kill Vite processes |
+| `make l` / `make launch` | Open site in browser |
+| `make mp` / `make mailpit` | Open Mailpit |
+| `make prod` | Build front-end assets for production |
+| `make start` | Start DDEV + Vite |
+| `make switch-branch <name>` | Switch branch with isolated DDEV project |
+
+### Craft
+
+| Command | Description |
+| --- | --- |
+| `make up` | Apply project config + migrations |
+| `make update` | Update Craft CMS + plugins |
+| `make update-search-index` | Rebuild search index |
+
+### Database
+
+| Command | Description |
+| --- | --- |
+| `make import-db file=...` | Import a SQL dump |
+| `make pull-db` | Pull remote database (Servd) |
+| `make tp` / `make tableplus` | Open TablePlus |
+
+### Sharing
+
+| Command | Description |
+| --- | --- |
+| `make funnel` | Share site via Tailscale Funnel (public) |
+| `make share` | Share site via Tailscale (private) |
+
+### Maintenance
+
+| Command | Description |
+| --- | --- |
+| `make clean` | Reset vendor + node_modules |
+| `make clean-logs` | Clear log files |
 
 ## Nice to know
 
