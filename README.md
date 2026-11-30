@@ -164,6 +164,7 @@ We've created a few commands to make development easier. All commands are run in
 
 | Command | Description |
 | --- | --- |
+| `make cms` | Open the CMS in browser |
 | `make dev` | Start Vite dev server |
 | `make kill-vite` | Kill Vite processes |
 | `make l` / `make launch` | Open site in browser |
@@ -171,6 +172,7 @@ We've created a few commands to make development easier. All commands are run in
 | `make prod` | Build front-end assets for production |
 | `make start` | Start DDEV + Vite |
 | `make switch-branch <name>` | Switch branch with isolated DDEV project |
+| `make urls` | List all URLs (site, CMS, Vite, Mailpit, database) |
 
 ### Craft
 

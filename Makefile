@@ -1,4 +1,4 @@
-.PHONY: help prod dev install setup clean npm-install share funnel switch-branch import-on-empty l launch tp tableplus mp mailpit
+.PHONY: help prod dev install setup clean npm-install share funnel switch-branch import-on-empty l launch tp tableplus mp mailpit urls cms
 
 BRANCH := $(shell git rev-parse --abbrev-ref HEAD)
 PROJECT_BASE := $(shell grep -h '^name:' .ddev/config.yaml | awk '{print $$2}')
@@ -6,6 +6,9 @@ PROJECT_BASE := $(shell grep -h '^name:' .ddev/config.yaml | awk '{print $$2}')
 # Vite 8 + some plugins have peerDependency ranges that still conflict on clean installs.
 # Use the same flags we verified work inside DDEV.
 NPM_INSTALL_FLAGS ?= --include=optional --legacy-peer-deps
+
+# Control panel path, matching config/general.php (CP_TRIGGER in .env, defaulting to admin)
+CP_TRIGGER := $(or $(shell grep -E '^CP_TRIGGER=' .env 2>/dev/null | tail -1 | cut -d= -f2- | tr -d '"'),admin)
 
 GROUPS := Setup Development Craft Database Sharing Maintenance
 
@@ -120,6 +123,12 @@ share: ## [Sharing] Share site via Tailscale (private)
 
 funnel: ## [Sharing] Share site via Tailscale Funnel (public)
 	ddev tailscale-funnel
+
+urls: ## [Development] List all URLs (site, CMS, Vite, Mailpit, database)
+	@ddev urls
+
+cms: ## [Development] Open the CMS in browser
+	@ddev launch /$(CP_TRIGGER)
 
 switch-branch: ## [Development] <name> | Switch branch with isolated DDEV project
 	@$(eval TARGET := $(filter-out switch-branch,$(MAKECMDGOALS)))

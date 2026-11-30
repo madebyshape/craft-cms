@@ -1,0 +1,43 @@
+#!/bin/bash
+
+## Description: List the URLs for the site, control panel, Mailpit, Vite and database
+## Usage: urls
+## Example: ddev urls
+
+if ! command -v jq &> /dev/null; then
+    echo "❌ jq is not installed."
+    echo "   Install with: brew install jq"
+    exit 1
+fi
+
+DESCRIBE=$(ddev describe -j 2>/dev/null)
+
+if [ "$(jq -r '.raw.status' <<< "$DESCRIBE")" != "running" ]; then
+    echo "❌ DDEV isn't running. Start it with: ddev start (or make start)"
+    exit 1
+fi
+
+# Control panel path, matching config/general.php (CP_TRIGGER, defaulting to admin)
+CP_TRIGGER=$(grep -E '^CP_TRIGGER=' .env 2>/dev/null | tail -1 | cut -d= -f2- | tr -d '"'\''')
+CP_TRIGGER=${CP_TRIGGER:-admin}
+
+SITE=$(jq -r '.raw.primary_url' <<< "$DESCRIBE")
+HOST=$(sed -E 's#^https?://##; s#:[0-9]+$##' <<< "$SITE")
+TAILSCALE=$(jq -r '.raw.urls[] | select(test("^https://.*\\.ts\\.net"))' <<< "$DESCRIBE" | head -1)
+DB_PORT=$(jq -r '.raw.dbinfo.published_port' <<< "$DESCRIBE")
+
+row() { printf "  \033[36m%-15s\033[0m %s\n" "$1" "$2"; }
+
+echo ""
+row "Site"          "$SITE"
+row "CMS"           "$SITE/$CP_TRIGGER"
+row "Vite"          "https://$HOST:3000"
+row "Mailpit"       "$(jq -r '.raw.mailpit_https_url' <<< "$DESCRIBE")"
+row "Database"      "127.0.0.1:$DB_PORT (user: db, password: db)"
+
+if [ -n "$TAILSCALE" ]; then
+    echo ""
+    row "Tailscale"     "$TAILSCALE"
+    row "Tailscale CMS" "$TAILSCALE/$CP_TRIGGER"
+fi
+echo ""
