@@ -1,4 +1,4 @@
-.PHONY: help prod dev install setup clean npm-install share funnel switch-branch import-on-empty l launch tp tableplus mp mailpit urls cms
+.PHONY: help prod dev install setup clean npm-install share funnel switch-branch import-on-empty l launch tp tableplus mp mailpit urls cms export-db snapshot restore snapshots logs
 
 BRANCH := $(shell git rev-parse --abbrev-ref HEAD)
 PROJECT_BASE := $(shell grep -h '^name:' .ddev/config.yaml | awk '{print $$2}')
@@ -91,6 +91,23 @@ ifndef file
 	$(error "file" is not set. Usage: make import-db file=path/to/dump.sql.gz)
 endif
 	ddev import-db --file=$(file)
+
+export-db: ## [Database] file=... | Export the database to backups/ (file optional)
+	@mkdir -p backups
+	ddev export-db --file=$(or $(file),backups/$(PROJECT_BASE)-$(subst /,-,$(BRANCH))-$(shell date +%Y-%m-%d-%H%M).sql.gz)
+
+snapshot: ## [Database] name=... | Take a DDEV database snapshot (name optional)
+	ddev snapshot --name=$(or $(name),$(subst /,-,$(BRANCH))-$(shell date +%Y-%m-%d-%H%M))
+
+restore: ## [Database] name=... | Restore a snapshot (latest if no name)
+	ddev snapshot restore $(if $(name),$(name),--latest)
+
+snapshots: ## [Database] List DDEV database snapshots
+	ddev snapshot --list
+
+logs: ## [Development] Follow today's Craft logs (web, console, queue)
+	@echo "Following Craft logs for $$(date +%Y-%m-%d) (Ctrl+C to stop)..."
+	@tail -n 30 -F $(addprefix storage/logs/,$(addsuffix -$(shell date +%Y-%m-%d).log,web console queue)) 2>/dev/null
 
 up: ## [Craft] Apply project config + migrations
 	ddev exec php craft up --interactive=0

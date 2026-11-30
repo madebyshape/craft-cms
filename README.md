@@ -168,6 +168,7 @@ We've created a few commands to make development easier. All commands are run in
 | `make dev` | Start Vite dev server |
 | `make kill-vite` | Kill Vite processes |
 | `make l` / `make launch` | Open site in browser |
+| `make logs` | Follow today's Craft logs (web, console, queue) |
 | `make mp` / `make mailpit` | Open Mailpit |
 | `make prod` | Build front-end assets for production |
 | `make start` | Start DDEV + Vite |
@@ -186,8 +187,12 @@ We've created a few commands to make development easier. All commands are run in
 
 | Command | Description |
 | --- | --- |
+| `make export-db file=...` | Export the database to backups/ (file optional) |
 | `make import-db file=...` | Import a SQL dump |
 | `make pull-db` | Pull remote database (Servd) |
+| `make restore name=...` | Restore a snapshot (latest if no name) |
+| `make snapshot name=...` | Take a DDEV database snapshot (name optional) |
+| `make snapshots` | List DDEV database snapshots |
 | `make tp` / `make tableplus` | Open TablePlus |
 
 ### Sharing
