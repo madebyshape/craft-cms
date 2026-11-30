@@ -10,10 +10,10 @@ This is a [Craft CMS 5.x](https://github.com/craftcms/cms) starter that [MadeByS
 -   [Requirements](#requirements)
 -   [Features](#features)
 -   [Plugins](#plugins)
--   [Fields](#fields)
 -   [Install](#install)
 -   [Production](#production)
 -   [CLI commands](#cli-commands)
+-   [Fields](#fields)
 -   [Nice to know](#nice-to-know)
     -   [Switching branches](#switching-branches)
     -   [Device Testing with Tailscale](#device-testing-with-tailscale)
@@ -98,62 +98,6 @@ This is a [Craft CMS 5.x](https://github.com/craftcms/cms) starter that [MadeByS
 -   Imager X Craft Cloud Transformer
 -   Sprig
 -   Vite
-
-## Fields
-
-Fields included in the project config, ready to add to entry types.
-
-### Page building
-
-| Field | Handle | Type | Notes |
-| --- | --- | --- | --- |
-| Blocks | `blocks` | Matrix | Page builder used by the Page Blocks entry type |
-| Block Anchor | `blockAnchor` | Matrix Block Anchor | Name a block so it can be linked to with `#name` |
-| Padding | `padding` | Dropdown | Top & Bottom, Top, Bottom or None |
-
-### Text
-
-| Field | Handle | Type | Notes |
-| --- | --- | --- | --- |
-| Heading | `heading` | CKEditor | |
-| Text | `text` | Plain Text | Single line |
-| Text - Multiline | `textMultiline` | Plain Text | Multiple lines |
-| Text - Code | `textCode` | Plain Text | Monospaced, for embed codes and snippets |
-| Rich Text - Simple | `richTextSimple` | CKEditor | Headings, bold, italic and links |
-| Rich Text - Full | `richTextFull` | CKEditor | Simple plus underline and lists |
-| Rich Text - Longform | `richTextLongform` | CKEditor | Full plus tables, embedded entries and source editing |
-
-### Media
-
-| Field | Handle | Type | Notes |
-| --- | --- | --- | --- |
-| Image | `image` | Assets | One image, from the Images volume |
-| Images | `images` | Assets | Multiple images, from the Images volume |
-| File | `file` | Assets | One file, from the Files volume |
-| Aspect Ratio | `aspectRatio` | Dropdown | Values match the named transforms in `config/imager-x-transforms.php` |
-| Video | `video` | Content Block | Video - Source, Video - File or Video - URL, Video Thumbnail and Aspect Ratio |
-| Video - Source | `videoSource` | Button Group | File or URL. Shows Video - File or Video - URL to match |
-| Video - File | `videoFile` | Assets | One MP4 under 10MB, from the Videos volume |
-| Video - URL | `videoUrl` | Link | YouTube or Vimeo URL |
-
-### Links
-
-| Field | Handle | Type | Notes |
-| --- | --- | --- | --- |
-| Link / Button | `linkButton` | Link | Entry, URL, asset, category, email or phone, with a label |
-| Link / Button - No Label | `linkButtonNoLabel` | Link | Entry or URL, without a label |
-| Email | `email` | Link | Email address |
-| Phone | `phone` | Link | Phone number |
-
-### Other
-
-| Field | Handle | Type | Notes |
-| --- | --- | --- | --- |
-| Date | `date` | Date | |
-| Form | `form` | Formie Forms | Pick a Formie form |
-| Lightswitch - On | `lightswitchOn` | Lightswitch | On by default |
-| Lightswitch - Off | `lightswitchOff` | Lightswitch | Off by default |
-| SEO | `seo` | SEOmatic | Per-entry SEO settings |
 
 ## Install
 
@@ -269,6 +213,62 @@ We've created a few commands to make development easier. All commands are run in
 | --- | --- |
 | `make clean` | Reset vendor + node_modules |
 | `make clean-logs` | Clear log files |
+
+## Fields
+
+Fields included in the project config, ready to add to entry types.
+
+### Page building
+
+| Field | Handle | Type | Notes |
+| --- | --- | --- | --- |
+| Blocks | `blocks` | Matrix | Page builder used by the Page Blocks entry type |
+| Block Anchor | `blockAnchor` | Matrix Block Anchor | Name a block so it can be linked to with `#name` |
+| Padding | `padding` | Dropdown | Top & Bottom, Top, Bottom or None |
+
+### Text
+
+| Field | Handle | Type | Notes |
+| --- | --- | --- | --- |
+| Heading | `heading` | CKEditor | |
+| Text | `text` | Plain Text | Single line |
+| Text - Multiline | `textMultiline` | Plain Text | Multiple lines |
+| Text - Code | `textCode` | Plain Text | Monospaced, for embed codes and snippets |
+| Rich Text - Simple | `richTextSimple` | CKEditor | Headings, bold, italic and links |
+| Rich Text - Full | `richTextFull` | CKEditor | Simple plus underline and lists |
+| Rich Text - Longform | `richTextLongform` | CKEditor | Full plus tables, embedded entries and source editing |
+
+### Media
+
+| Field | Handle | Type | Notes |
+| --- | --- | --- | --- |
+| Image | `image` | Assets | One image, from the Images volume |
+| Images | `images` | Assets | Multiple images, from the Images volume |
+| File | `file` | Assets | One file, from the Files volume |
+| Aspect Ratio | `aspectRatio` | Dropdown | Values match the named transforms in `config/imager-x-transforms.php` |
+| Video | `video` | Content Block | Video - Source, Video - File or Video - URL, Video Thumbnail and Aspect Ratio |
+| Video - Source | `videoSource` | Button Group | File or URL. Shows Video - File or Video - URL to match |
+| Video - File | `videoFile` | Assets | One MP4 under 10MB, from the Videos volume |
+| Video - URL | `videoUrl` | Link | YouTube or Vimeo URL |
+
+### Links
+
+| Field | Handle | Type | Notes |
+| --- | --- | --- | --- |
+| Link / Button | `linkButton` | Link | Entry, URL, asset, category, email or phone, with a label |
+| Link / Button - No Label | `linkButtonNoLabel` | Link | Entry or URL, without a label |
+| Email | `email` | Link | Email address |
+| Phone | `phone` | Link | Phone number |
+
+### Other
+
+| Field | Handle | Type | Notes |
+| --- | --- | --- | --- |
+| Date | `date` | Date | |
+| Form | `form` | Formie Forms | Pick a Formie form |
+| Lightswitch - On | `lightswitchOn` | Lightswitch | On by default |
+| Lightswitch - Off | `lightswitchOff` | Lightswitch | Off by default |
+| SEO | `seo` | SEOmatic | Per-entry SEO settings |
 
 ## Nice to know
 
