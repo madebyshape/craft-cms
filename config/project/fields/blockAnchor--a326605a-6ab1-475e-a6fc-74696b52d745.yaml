@@ -1,0 +1,10 @@
+columnSuffix: null
+handle: blockAnchor
+instructions: "A short name to link straight to this block, e.g. `services`. Letters, numbers, - and _ only, starting with a letter. Link to it by adding `#services` to a button's URL Suffix (under Advanced). Renaming it breaks existing links."
+name: 'Block Anchor'
+searchable: false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: johnhenry\matrixblockanchor\fields\MatrixBlockAnchorField
+warning: null

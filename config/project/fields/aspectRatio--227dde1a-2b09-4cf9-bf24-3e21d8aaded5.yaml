@@ -1,0 +1,164 @@
+columnSuffix: null
+handle: aspectRatio
+instructions: null
+name: 'Aspect Ratio'
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - Original
+        -
+          - value
+          - noRatio
+        -
+          - icon
+          - image
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Landscape (16:9)'
+        -
+          - value
+          - 16x9
+        -
+          - icon
+          - image-landscape
+        -
+          - color
+          - ''
+        -
+          - default
+          - '1'
+    -
+      __assoc__:
+        -
+          - label
+          - 'Ultrawide (21:9)'
+        -
+          - value
+          - 21x9
+        -
+          - icon
+          - panorama
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Standard (4:3)'
+        -
+          - value
+          - 4x3
+        -
+          - icon
+          - image-landscape
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Photo (3:2)'
+        -
+          - value
+          - 3x2
+        -
+          - icon
+          - image-landscape
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Square (1:1)'
+        -
+          - value
+          - 1x1
+        -
+          - icon
+          - image-user
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Portrait Short (4:5)'
+        -
+          - value
+          - 4x5
+        -
+          - icon
+          - image-portrait
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Portrait Tall (3:4)'
+        -
+          - value
+          - 3x4
+        -
+          - icon
+          - image-portrait
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Vertical (9:16)'
+        -
+          - value
+          - 9x16
+        -
+          - icon
+          - mobile
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown

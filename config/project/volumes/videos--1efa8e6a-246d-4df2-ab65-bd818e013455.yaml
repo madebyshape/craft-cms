@@ -1,0 +1,51 @@
+altTranslationKeyFormat: null
+altTranslationMethod: none
+fieldLayouts:
+  dd6bae18-4827-4c8d-82eb-ed34cb31ef7e:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2026-02-06T14:24:41+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            requirable: false
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\assets\AssetTitleField
+            uid: a3ae19ca-b49a-40ba-9613-9b9b89cf4fe6
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 75c1faf5-cf3d-4400-a5bb-0d44c3b89a49
+        userCondition: null
+    thumbFieldKey: null
+fs: $FILESYSTEM_TYPE
+handle: videos
+name: Videos
+propagationMethod: custom
+sortOrder: 3
+subpath: videos
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+transformFs: ''
+transformSubpath: ''

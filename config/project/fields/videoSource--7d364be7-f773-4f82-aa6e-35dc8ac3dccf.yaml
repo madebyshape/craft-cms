@@ -1,0 +1,48 @@
+columnSuffix: null
+handle: videoSource
+instructions: null
+name: 'Video - Source'
+searchable: false
+settings:
+  customOptions: false
+  iconsOnly: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - File
+        -
+          - value
+          - file
+        -
+          - icon
+          - file-video
+        -
+          - color
+          - ''
+        -
+          - default
+          - true
+    -
+      __assoc__:
+        -
+          - label
+          - URL
+        -
+          - value
+          - url
+        -
+          - icon
+          - link
+        -
+          - color
+          - ''
+        -
+          - default
+          - false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\ButtonGroup
+warning: null

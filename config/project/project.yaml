@@ -1,4 +1,4 @@
-dateModified: 1796057691
+dateModified: 1796058807
 email:
   fromEmail: $CRAFT_SYSTEM_EMAIL
   fromName: $CRAFT_SITE_NAME
@@ -46,14 +46,16 @@ meta:
   __names__:
     0b199c11-0b79-4e4b-b931-f9c85e23a667: 'Link / Button' # Link / Button
     1e8bf0d4-be2b-4c71-8c62-e6cbe9bc401d: Email # Email
+    1efa8e6a-246d-4df2-ab65-bd818e013455: Videos # Videos
     1fca19db-a5b4-4b81-addd-5d2fa40bb83d: 'Link / Button - No Label' # Link / Button - No Label
     2fa69ca1-0da9-4b6b-910a-16d9b40d3cad: File # File
     5cbe08b7-b4bd-4a6b-be41-de9647b5eb19: Images # Images
     5e0a0379-473d-48fa-b3f0-4230ddc449a6: 'Lightswitch - Off' # Lightswitch - Off
-    6b2462c2-66b9-45fe-9504-0bce4d4cd1df: 'Page - Blocks Content' # Page - Blocks Content
+    6b2462c2-66b9-45fe-9504-0bce4d4cd1df: Blocks # Blocks
     6d792fe4-471d-48ed-bc45-5fe112ba7e46: Image # Image
     7b662bcd-ea91-4c91-86ce-c60348c664d1: Pages # Pages
     7bf65ac5-9169-4bf8-8825-65fadd566946: New # New
+    7d364be7-f773-4f82-aa6e-35dc8ac3dccf: 'Video - Source' # Video - Source
     7da91603-5ded-43ca-b8c9-692b445e049e: 'Rich Text - Longform' # Rich Text - Longform
     7f0dd947-99d8-4456-93f3-4ce4f6162a3f: 'Rich Text - Simple' # Rich Text - Simple
     8a84de3a-19bd-4528-a47b-1d207eda9858: Heading # Heading
@@ -61,6 +63,7 @@ meta:
     13ae7efe-ffc9-4a2a-adb7-5e2b7f2707d5: Draft # Draft
     19d6d897-1cde-4d59-914a-2bf8a23e7916: 'Public Schema' # Public Schema
     42eea3c2-2f84-43d8-a495-647d4994a8d5: 'Text - Multiline' # Text - Multiline
+    227dde1a-2b09-4cf9-bf24-3e21d8aaded5: 'Aspect Ratio' # Aspect Ratio
     453f9294-407d-405a-b73b-d5b63aec2eaa: SEO # SEO
     502c0610-e74d-4359-8524-5652307ada64: Padding # Padding
     4580bc09-b5c8-40a2-bff5-95f715403f50: Video # Video
@@ -68,10 +71,13 @@ meta:
     41118d3a-a4e2-4b8e-8d11-b0a93f26deeb: 'Lightswitch - On' # Lightswitch - On
     59046e31-cdf1-4741-8777-04ac38868c80: Archived # Archived
     13285537-5457-4f1f-ad8c-66fd187f8f09: 'Rich Text - Full' # Rich Text - Full
+    a326605a-6ab1-475e-a6fc-74696b52d745: 'Block Anchor' # Block Anchor
     b9ac68e1-d9f1-4007-843f-fde1e9f4921b: Files # Files
+    b72275f8-e604-45dc-8c5b-ed4775fd4738: 'Video - File' # Video - File
     bdf6317d-0df7-449f-a937-a1a274ffb106: 'Page - Blocks' # Page - Blocks
     c0203d6f-4eda-4753-879f-9c36db1c1a98: Date # Date
     c3b9838a-6581-409e-9730-3fecbd013c89: Phone # Phone
+    c4ae9eab-9550-417e-91d6-56744bf5e189: 'Video - URL' # Video - URL
     cb6226c7-5901-41ed-ba28-a78b9504a3df: Images # Images
     d99bf7af-1eb1-4b77-814e-624eeec1a0e3: $CRAFT_SITE_NAME # $CRAFT_SITE_NAME
     d5189384-3a6a-441f-9f4b-cb171f279337: Heading # Heading

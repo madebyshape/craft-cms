@@ -1,0 +1,39 @@
+columnSuffix: null
+handle: videoFile
+instructions: 'MP4 only. Keep file size low <10MB.'
+name: 'Video - File'
+searchable: false
+settings:
+  allowSelfRelations: false
+  allowSubfolders: false
+  allowUploads: true
+  allowedKinds:
+    - video
+  branchLimit: null
+  defaultPlacement: end
+  defaultUploadLocationSource: 'volume:1efa8e6a-246d-4df2-ab65-bd818e013455' # Videos
+  defaultUploadLocationSubpath: null
+  maintainHierarchy: false
+  maxRelations: 1
+  minRelations: null
+  previewMode: full
+  restrictFiles: true
+  restrictLocation: false
+  restrictedDefaultUploadSubpath: null
+  restrictedLocationSource: 'volume:cb6226c7-5901-41ed-ba28-a78b9504a3df' # Images
+  restrictedLocationSubpath: null
+  selectionLabel: 'Add video'
+  showSearchInput: true
+  showSiteMenu: true
+  showUnpermittedFiles: false
+  showUnpermittedVolumes: false
+  sources:
+    - 'volume:1efa8e6a-246d-4df2-ab65-bd818e013455' # Videos
+  targetSiteId: null
+  validateRelatedElements: false
+  viewMode: list
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Assets
+warning: null

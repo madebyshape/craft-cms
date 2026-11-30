@@ -4,6 +4,9 @@ instructions: null
 name: 'Rich Text - Longform'
 searchable: false
 settings:
+  advancedLinkFields:
+    - target
+    - ariaLabel
   availableTransforms: ''
   availableVolumes: '*'
   characterLimit: null
@@ -14,11 +17,11 @@ settings:
   defaultUploadLocationVolume: null
   fullGraphqlData: true
   headingLevels:
-    - 2
-    - 3
-    - 4
-    - 5
-    - 6
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
   imageEntryTypeUid: null
   imageFieldUid: null
   imageMode: img
@@ -48,6 +51,8 @@ settings:
     - '|'
     - sourceEditing
   wordLimit: null
+tip: null
 translationKeyFormat: null
 translationMethod: none
 type: craft\ckeditor\Field
+warning: null

@@ -2,7 +2,7 @@
 
 {% block site %}
 
-    {% for block in entry.pageBlocksContent.all() %}
+    {% for block in entry.blocks.all() %}
 
         {% include '_blocks/' ~ block.type.handle %}
 

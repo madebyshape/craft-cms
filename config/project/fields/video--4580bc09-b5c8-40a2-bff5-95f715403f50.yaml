@@ -29,27 +29,86 @@ settings:
                             0:
                               - type
                               - craft\fieldlayoutelements\CustomField
-                            1:
-                              - handle
-                              - videoUrl
-                            2:
-                              - label
-                              - 'Video URL'
-                            6:
-                              - required
-                              - false
                             7:
+                              - required
+                              - true
+                            8:
                               - width
                               - 100
-                            8:
-                              - dateAdded
-                              - '2025-10-24T09:22:22+00:00'
-                            9:
+                            10:
                               - uid
-                              - 0fe9b6d2-22ad-47c0-9064-2acb8c37e00a
-                            12:
+                              - a541ed3b-d79d-4764-b8c6-00f8dc3bc980
+                            13:
                               - fieldUid
-                              - f3e544b8-88bf-4761-8df2-d767fa1502b7 # Text
+                              - 7d364be7-f773-4f82-aa6e-35dc8ac3dccf # Video - Source
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            7:
+                              - required
+                              - true
+                            8:
+                              - width
+                              - 100
+                            10:
+                              - uid
+                              - c12fb516-68c2-482d-8ac9-ae639ac0debc
+                            12:
+                              - elementCondition
+                              -
+                                __assoc__:
+                                  -
+                                    - elementType
+                                    - craft\elements\ContentBlock
+                                  -
+                                    - fieldContext
+                                    - global
+                                  -
+                                    - class
+                                    - craft\elements\conditions\ElementCondition
+                                  -
+                                    - conditionRules
+                                    -
+                                      - { __assoc__: [[class, craft\fields\conditions\OptionsFieldConditionRule], [uid, 761c6846-95cd-4a85-94e2-c7420bf025e7], [operator, in], [values, [file]], [fieldUid, 7d364be7-f773-4f82-aa6e-35dc8ac3dccf]] } # Video - Source
+                            13:
+                              - fieldUid
+                              - b72275f8-e604-45dc-8c5b-ed4775fd4738 # Video - File
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            7:
+                              - required
+                              - true
+                            8:
+                              - width
+                              - 100
+                            10:
+                              - uid
+                              - 195f33d3-4993-4123-91da-68469a09e754
+                            12:
+                              - elementCondition
+                              -
+                                __assoc__:
+                                  -
+                                    - elementType
+                                    - craft\elements\ContentBlock
+                                  -
+                                    - fieldContext
+                                    - global
+                                  -
+                                    - class
+                                    - craft\elements\conditions\ElementCondition
+                                  -
+                                    - conditionRules
+                                    -
+                                      - { __assoc__: [[class, craft\fields\conditions\OptionsFieldConditionRule], [uid, cb54b5fc-dabf-4bd4-b601-4ce05d4db46d], [operator, in], [values, [url]], [fieldUid, 7d364be7-f773-4f82-aa6e-35dc8ac3dccf]] } # Video - Source
+                            13:
+                              - fieldUid
+                              - c4ae9eab-9550-417e-91d6-56744bf5e189 # Video - URL
                         -
                           __assoc__:
                             0:
@@ -58,28 +117,47 @@ settings:
                             1:
                               - handle
                               - videoThumbnail
-                            2:
+                            3:
                               - label
                               - 'Video Thumbnail'
-                            6:
+                            7:
                               - required
                               - false
-                            7:
+                            8:
                               - width
                               - 100
-                            8:
+                            9:
                               - dateAdded
                               - '2025-10-24T09:22:22+00:00'
-                            9:
+                            10:
                               - uid
                               - 7db705a8-027f-49d5-9fa2-b32a8bc15556
-                            12:
+                            13:
                               - fieldUid
                               - 6d792fe4-471d-48ed-bc45-5fe112ba7e46 # Image
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            7:
+                              - required
+                              - false
+                            8:
+                              - width
+                              - 100
+                            10:
+                              - uid
+                              - d314722a-ddf9-4fa0-a617-8e75f559643c
+                            13:
+                              - fieldUid
+                              - 227dde1a-2b09-4cf9-bf24-3e21d8aaded5 # Aspect Ratio
             4:
               - cardThumbAlignment
               - end
   viewMode: grouped
+tip: null
 translationKeyFormat: null
 translationMethod: site
 type: craft\fields\ContentBlock
+warning: null

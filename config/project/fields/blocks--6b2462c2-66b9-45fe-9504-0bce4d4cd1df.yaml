@@ -1,7 +1,7 @@
 columnSuffix: null
-handle: pageBlocksContent
+handle: blocks
 instructions: null
-name: 'Page - Blocks Content'
+name: Blocks
 searchable: false
 settings:
   createButtonLabel: 'New Block'
@@ -24,6 +24,8 @@ settings:
   propagationMethod: all
   showCardsInGrid: false
   viewMode: blocks
+tip: null
 translationKeyFormat: null
 translationMethod: site
 type: craft\fields\Matrix
+warning: null
