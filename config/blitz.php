@@ -17,11 +17,23 @@
  * you do for 'general.php'
  */
 
+use craft\helpers\App;
+
+// Servd runs its own Redis-backed edge (static) cache. When deployed there we let
+// Blitz drive Servd's Static Cache Purger so cached pages are served at the edge
+// (bypassing PHP) and purged correctly on content changes. Anywhere else we fall
+// back to Blitz's default DummyPurger.
+$isServd = App::env('FILESYSTEM_TYPE') === 'servd';
+
 return [
     '*' => [
         'cachingEnabled' => true,
         'cacheStorageType' => 'putyourlightson\blitz\drivers\storage\YiiCacheStorage',
         'cacheStorageSettings' => [],
+        'cachePurgerType' => $isServd
+            ? 'servd\AssetStorage\Blitz\CachePurger'
+            : 'putyourlightson\blitz\drivers\purgers\DummyPurger',
+        'cachePurgerSettings' => [],
         'includedUriPatterns' => [
             ['uriPattern' => '.*']
         ],
