@@ -1,4 +1,4 @@
-dateModified: 1781046556
+dateModified: 1796056836
 email:
   fromEmail: $CRAFT_SYSTEM_EMAIL
   fromName: $CRAFT_SITE_NAME
@@ -58,6 +58,7 @@ meta:
     7f0dd947-99d8-4456-93f3-4ce4f6162a3f: 'Rich Text - Simple' # Rich Text - Simple
     8a84de3a-19bd-4528-a47b-1d207eda9858: Heading # Heading
     08c386f4-5a41-4c9f-8282-f6785af06bfc: $CRAFT_SITE_NAME # $CRAFT_SITE_NAME
+    13ae7efe-ffc9-4a2a-adb7-5e2b7f2707d5: Draft # Draft
     19d6d897-1cde-4d59-914a-2bf8a23e7916: 'Public Schema' # Public Schema
     42eea3c2-2f84-43d8-a495-647d4994a8d5: 'Text - Multiline' # Text - Multiline
     453f9294-407d-405a-b73b-d5b63aec2eaa: SEO # SEO
@@ -65,6 +66,7 @@ meta:
     4580bc09-b5c8-40a2-bff5-95f715403f50: Video # Video
     13116ff7-bb9e-4f5b-989d-48a287e4b53c: 'Text - Code' # Text - Code
     41118d3a-a4e2-4b8e-8d11-b0a93f26deeb: 'Lightswitch - On' # Lightswitch - On
+    59046e31-cdf1-4741-8777-04ac38868c80: Archived # Archived
     13285537-5457-4f1f-ad8c-66fd187f8f09: 'Rich Text - Full' # Rich Text - Full
     b9ac68e1-d9f1-4007-843f-fde1e9f4921b: Files # Files
     bdf6317d-0df7-449f-a937-a1a274ffb106: 'Page - Blocks' # Page - Blocks
@@ -75,15 +77,13 @@ meta:
     d5189384-3a6a-441f-9f4b-cb171f279337: Heading # Heading
     da9f3d8e-5ba9-4eb9-a423-6ea09ddaed21: Form # Form
     f3e544b8-88bf-4761-8df2-d767fa1502b7: Text # Text
-    fb0420bb-0fbf-46d2-afd2-f7992c60c886: 'Contact Form' # Contact Form
+    f889d94a-390b-43ce-a13b-6c06005459ec: Active # Active
 plugins:
   blitz:
     edition: standard
     enabled: true
     licenseKey: null
-    schemaVersion: 5.12.0
-    settings:
-      maxUriLength: 2048
+    schemaVersion: 5.16.0
   ckeditor:
     edition: standard
     enabled: true
@@ -92,7 +92,111 @@ plugins:
     edition: standard
     enabled: true
     licenseKey: null
-    schemaVersion: 3.4.12
+    schemaVersion: 4.0.118
+    settings:
+      ajaxTimeout: 10
+      alertEmails: null
+      alertEmailsUserGroup: null
+      allowHiddenFieldTemplates: true
+      allowHtmlFieldTemplateIncludes: true
+      allowHtmlFieldTwig: true
+      allowLegacySignatureImageUrls: true
+      allowMultiSelectDropdowns: true
+      allowPhoneCountrySelector: true
+      allowPublicVolumes: true
+      allowedSubmitMethods: both
+      anonymousFormBootstrapRateLimit: 30
+      anonymousFormRateWindowSeconds: 60
+      anonymousFormRefreshRateLimit: 120
+      compatibilityMode: true
+      completionQueryAllowlist:
+        - utm_source
+        - utm_medium
+        - utm_campaign
+        - utm_term
+        - utm_content
+      defaultCpSubmissionFieldConditions: follow
+      defaultEmailTemplate: ''
+      defaultErrorMessagePosition: verbb\formie\positions\BelowInput
+      defaultExportFolder: '@storage/formie-export'
+      defaultFormStencil: ''
+      defaultFormTemplate: ''
+      defaultInstructionsPosition: verbb\formie\positions\AboveInput
+      defaultLabelPosition: verbb\formie\positions\AboveInput
+      defaultPage: forms
+      deliveryEvidenceRetentionDays: 30
+      emptyValuePlaceholder: 'No response.'
+      enableBackSubmission: true
+      enableCsrfValidationForGuests: true
+      enableLargeFieldStorage: false
+      enableMultiPageForms: true
+      enableUnloadWarning: true
+      encryptionKey: null
+      errorAriaLive: polite
+      filterIntegrationMapping: true
+      includeDraftElementUsage: false
+      includeFlatpickrCss: true
+      includeRevisionElementUsage: false
+      integrationAlertEmails: null
+      integrationAlertEmailsUserGroup: null
+      integrationApiErrorHandling:
+        -
+          __assoc__:
+            -
+              - severity
+              - rejected
+            -
+              - action
+              - logWarning
+        -
+          __assoc__:
+            -
+              - severity
+              - rate_limited
+            -
+              - action
+              - failQueue
+        -
+          __assoc__:
+            -
+              - severity
+              - failure
+            -
+              - action
+              - failQueue
+      logSubmissionValues: true
+      maxEmailAttachmentSizeMb: 15
+      maxIncompleteSubmissionAge: 30
+      maxSentNotificationsAge: 30
+      maxStagedUploadBytes: 67108864
+      maxStagedUploadFiles: 50
+      outputConsoleMessages: true
+      paymentWebhookProxyUrl: null
+      pdfPaperOrientation: portrait
+      pdfPaperSize: letter
+      plainTextHtmlSanitizationMode: preserve
+      pluginName: Forms
+      queuePriority: null
+      redirectUri: null
+      reportAsyncExportRowThreshold: 1000
+      reportExportSingleUseDownload: true
+      reportInteractiveExportExpiryHours: 72
+      reportScheduledExportExpiryHours: 48
+      reportTablePageSize: 100
+      requireHtmlPurification: false
+      saveResumeTokenTtlDays: 14
+      sendEmailAlerts: false
+      sendIntegrationAlerts: false
+      sentNotifications: true
+      setOnlyCurrentPagePayload: false
+      staticCacheRefreshOnLoad: false
+      submissionSidebarFormOrder: dateCreatedDesc
+      submissionStateRetentionDays: 30
+      submissionsBehaviour: all
+      useCssLayers: false
+      useQueueForIntegrations: true
+      useQueueForNotifications: true
+      validateCustomTemplates: true
   imager-x:
     edition: lite
     enabled: true
@@ -105,12 +209,22 @@ plugins:
   llm-ready:
     edition: standard
     enabled: true
-    schemaVersion: 1.2.0
+    schemaVersion: 1.5.0
+    settings:
+      enableUserAgentDetection: true
   mailgun:
     edition: standard
     enabled: true
     schemaVersion: 1.0.0
+  matrix-block-anchor:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.0
   minify:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.0
+  retcon:
     edition: standard
     enabled: true
     schemaVersion: 1.0.0
@@ -150,5 +264,5 @@ system:
   edition: solo
   live: true
   name: $CRAFT_SITE_NAME
-  schemaVersion: 5.10.0.0
+  schemaVersion: 5.12.0.2
   timeZone: Europe/London

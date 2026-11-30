@@ -4,21 +4,23 @@
   "minimum-stability": "dev",
   "prefer-stable": true,
   "require": {
-    "craftcms/ckeditor": "^5.5.0",
-    "craftcms/cloud": "*",
-    "craftcms/cms": "^5.10.5",
-    "craftcms/mailgun": "^3.1.0",
-    "johnfmorton/craft-llm-ready": "^1.4.1",
+    "craftcms/ckeditor": "^5.10.0",
+    "craftcms/cloud": "^3.13.0",
+    "craftcms/cms": "^5.12.4",
+    "craftcms/mailgun": "^3.2.0",
+    "johnfmorton/craft-llm-ready": "^1.15.0",
+    "johnhenry/matrix-block-anchor": "^3.4.0",
+    "mmikkel/retcon": "^3.2.3",
     "nystudio107/craft-minify": "^5.0.0-beta.2",
-    "nystudio107/craft-seomatic": "^5.1.21",
-    "nystudio107/craft-vite": "^5.0.0-beta.3",
-    "putyourlightson/craft-blitz": "^5.12.9",
-    "putyourlightson/craft-sprig": "^3.7.2",
-    "servd/craft-asset-storage": "^4.2.6",
-    "spacecatninja/imager-x": "^6.0.0",
+    "nystudio107/craft-seomatic": "^5.1.25",
+    "nystudio107/craft-vite": "^5.0.2",
+    "putyourlightson/craft-blitz": "^5.16.0",
+    "putyourlightson/craft-sprig": "^3.7.3",
+    "servd/craft-asset-storage": "^4.2.11",
+    "spacecatninja/imager-x": "^6.3.0",
     "spacecatninja/imager-x-craft-cloud-transformer": "^1.0.2",
-    "verbb/formie": "^3.1.28",
-    "vlucas/phpdotenv": "^5.4.0"
+    "verbb/formie": "^4.2.1",
+    "vlucas/phpdotenv": "^5.8.1"
   },
   "require-dev": {
     "craftcms/generator": "^2.0.0",
@@ -37,7 +39,7 @@
     "sort-packages": true,
     "optimize-autoloader": true,
     "platform": {
-      "php": "8.3"
+      "php": "8.4"
     }
   },
   "scripts": {

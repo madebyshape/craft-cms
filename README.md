@@ -84,7 +84,9 @@ This is a [Craft CMS 5.x](https://github.com/craftcms/cms) starter that [MadeByS
 -   Imager X
 -   LLM Ready
 -   Mailgun
+-   Matrix Block Anchor
 -   Minify
+-   Retcon
 -   SEOMatic
 -   Servd Assets and Helpers
 -   Craft Cloud Extension

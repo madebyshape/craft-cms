@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 5.3.0 - 2026-11-30
+
+### Added
+- Retcon 3.2 and Matrix Block Anchor 3.5 plugins.
+- Pre-commit hook (`.githooks/pre-commit`) that strips plugin license keys from `config/project/*.yaml`, enabled automatically by `composer install`.
+
+### Changed
+- Upgraded PHP from 8.3 to 8.4 (DDEV, Craft Cloud and Composer platform).
+- Upgraded Formie from 3.1 to 4.2.
+- Updated Craft CMS to 5.12 and plugins: Blitz 5.16, CKEditor 5.10, Craft Cloud 3.13, Imager X 6.3, LLM Ready 1.15, Mailgun 3.2, SEOmatic 5.1.25, Servd Asset Storage 4.2.11, Sprig 3.7.3 and Vite 5.0.2.
+- Synced project config with the new plugin schema versions.
+
 ## 5.2.7 - 2026-06-10
 
 ### Changed

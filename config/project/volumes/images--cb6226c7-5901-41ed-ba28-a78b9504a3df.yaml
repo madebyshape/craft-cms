@@ -42,6 +42,7 @@ fieldLayouts:
 fs: $FILESYSTEM_TYPE
 handle: images
 name: Images
+propagationMethod: custom
 sortOrder: 1
 subpath: images
 titleTranslationKeyFormat: null
