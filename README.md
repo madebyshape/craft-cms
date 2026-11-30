@@ -269,6 +269,8 @@ ddev launch
 
 Plugin license keys are never committed. A pre-commit hook (`.githooks/pre-commit`) replaces any `licenseKey` in `config/project/*.yaml` with `null`, both in the commit and in the YAML file itself. Environment variable references (e.g. `$BLITZ_LICENSE_KEY`) are kept.
 
+The same hook also raises the Craft CMS edition (`system.edition`) from Solo to **Team**, so a fresh local install never gets committed as Solo. Projects upgraded to Pro or Enterprise are never downgraded, and plugin editions are left alone.
+
 The hook is enabled automatically by `composer install`. To enable it manually, run:
 
 ```shell

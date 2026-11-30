@@ -1,35 +1,45 @@
 #!/usr/bin/env bash
 #
-# Strips plugin license keys from Craft project config before they're committed.
+# Tidies Craft project config before it's committed. In any staged
+# config/project/**/*.yaml file, both in the commit and in the YAML file itself:
 #
-# Any `licenseKey:` in a staged config/project/**/*.yaml file is replaced with
-# `null`, both in the commit and in the YAML file itself. Environment variable
-# references (e.g. `$BLITZ_LICENSE_KEY`) are kept.
+# - Plugin license keys (`licenseKey:`) are replaced with `null`. Environment
+#   variable references (e.g. `$BLITZ_LICENSE_KEY`) are kept.
+# - The Craft CMS edition (`system.edition`) is raised from Solo to Team, so a
+#   fresh local install never gets committed as Solo. Pro and Enterprise are kept,
+#   so projects that have been upgraded are never downgraded. Plugin editions
+#   are left alone.
 #
 # Enabled automatically by `composer install` (git config core.hooksPath .githooks).
 
 set -euo pipefail
 
-STRIP='s/^(\s*licenseKey:)[ \t]+(?!null\s*$|~\s*$|["\x27]?\$)\S.*$/$1 null/'
+FIX='
+  # Strip license keys
+  s/^(\s*licenseKey:)[ \t]+(?!null\s*$|~\s*$|["\x27]?\$)\S.*$/$1 null/;
 
-stripped=()
+  # Raise Solo to Team, only inside the top-level `system:` block
+  $in_system = /^system:/ ? 1 : (/^\S/ ? 0 : $in_system);
+  s/^(  edition:)[ \t]+solo[ \t]*$/$1 team/ if $in_system;
+'
+
+fixed=()
 
 while IFS= read -r -d '' file; do
   staged_hash=$(git rev-parse ":$file")
-  clean_hash=$(git show ":$file" | perl -pe "$STRIP" | git hash-object -w --stdin)
+  clean_hash=$(git show ":$file" | perl -pe "$FIX" | git hash-object -w --stdin)
 
   if [ "$staged_hash" != "$clean_hash" ]; then
     mode=$(git ls-files --stage -- "$file" | awk '{print $1}')
     git update-index --cacheinfo "$mode,$clean_hash,$file"
-    stripped+=("$file")
+    fixed+=("$file")
   fi
 
-  # Strip the YAML file itself too, so the key is gone from disk.
-  [ -f "$file" ] && perl -pi -e "$STRIP" "$file"
+  # Fix the YAML file itself too, so it matches what's committed.
+  [ -f "$file" ] && perl -pi -e "$FIX" "$file"
 done < <(git diff --cached --name-only -z --diff-filter=ACMR -- 'config/project/*.yaml' 'config/project/**/*.yaml')
 
-if [ ${#stripped[@]} -gt 0 ]; then
-  echo "🔑 License keys stripped from the commit and YAML files:"
-  printf '   %s\n' "${stripped[@]}"
+if [ ${#fixed[@]} -gt 0 ]; then
+  echo "🔑 License keys stripped (and Craft edition kept at Team or above) in the commit and YAML files:"
+  printf '   %s\n' "${fixed[@]}"
 fi
-
