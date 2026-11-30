@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+#
+# Strips plugin license keys from Craft project config before they're committed.
+#
+# Any `licenseKey:` in a staged config/project/**/*.yaml file is replaced with
+# `null`, both in the commit and in the YAML file itself. Environment variable
+# references (e.g. `$BLITZ_LICENSE_KEY`) are kept.
+#
+# Enabled automatically by `composer install` (git config core.hooksPath .githooks).
+
+set -euo pipefail
+
+STRIP='s/^(\s*licenseKey:)[ \t]+(?!null\s*$|~\s*$|["\x27]?\$)\S.*$/$1 null/'
+
+stripped=()
+
+while IFS= read -r -d '' file; do
+  staged_hash=$(git rev-parse ":$file")
+  clean_hash=$(git show ":$file" | perl -pe "$STRIP" | git hash-object -w --stdin)
+
+  if [ "$staged_hash" != "$clean_hash" ]; then
+    mode=$(git ls-files --stage -- "$file" | awk '{print $1}')
+    git update-index --cacheinfo "$mode,$clean_hash,$file"
+    stripped+=("$file")
+  fi
+
+  # Strip the YAML file itself too, so the key is gone from disk.
+  [ -f "$file" ] && perl -pi -e "$STRIP" "$file"
+done < <(git diff --cached --name-only -z --diff-filter=ACMR -- 'config/project/*.yaml' 'config/project/**/*.yaml')
+
+if [ ${#stripped[@]} -gt 0 ]; then
+  echo "🔑 License keys stripped from the commit and YAML files:"
+  printf '   %s\n' "${stripped[@]}"
+fi
+

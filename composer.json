@@ -43,6 +43,12 @@
   "scripts": {
     "post-root-package-install": [
       "@php -r \"file_exists('.env') || copy('.env.example.dev', '.env');\""
+    ],
+    "post-install-cmd": [
+      "git config core.hooksPath .githooks || true"
+    ],
+    "post-update-cmd": [
+      "git config core.hooksPath .githooks || true"
     ]
   },
   "repositories": [

@@ -20,6 +20,7 @@ This is a [Craft CMS 5.x](https://github.com/craftcms/cms) starter that [MadeByS
     -   [Database](#database)
     -   [Email](#email)
     -   [HTTPS recommended](#https-recommended)
+    -   [License keys](#license-keys)
 
 ## The Stack
 
@@ -225,4 +226,14 @@ ddev stop --all
 mkcert -install
 ddev start
 ddev launch
+```
+
+### License keys
+
+Plugin license keys are never committed. A pre-commit hook (`.githooks/pre-commit`) replaces any `licenseKey` in `config/project/*.yaml` with `null`, both in the commit and in the YAML file itself. Environment variable references (e.g. `$BLITZ_LICENSE_KEY`) are kept.
+
+The hook is enabled automatically by `composer install`. To enable it manually, run:
+
+```shell
+git config core.hooksPath .githooks
 ```
