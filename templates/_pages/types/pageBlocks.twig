@@ -4,7 +4,8 @@
 
     {% for block in entry.blocks.all() %}
 
-        {% include '_blocks/' ~ block.type.handle %}
+        {# Falls back to the generic block template when a block type has no template yet #}
+        {% include ['_blocks/' ~ block.type.handle, '_blocks/block'] %}
 
     {% endfor %}
 
