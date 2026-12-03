@@ -40,7 +40,7 @@ return GeneralConfig::create()
     ])
     ->aliases([
         '@web' => App::env('PRIMARY_SITE_URL'),
-        '@webroot' => App::env('CRAFT_WEB_ROOT.'),
+        '@webroot' => App::env('CRAFT_WEB_ROOT'),
     ])
     ->extraAllowedFileExtensions(['xml'])
 ;
