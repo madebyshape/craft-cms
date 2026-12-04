@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Added
+- `VITE_DEV_SERVER_PUBLIC` support in `config/vite.php`, so remote/VM environments (e.g. dev servers behind a reverse proxy) can point browsers at the correct public Vite URL. `make share`/`make funnel` (`TAILSCALE_HOST`) and plain local DDEV are unaffected.
+
+### Fixed
+- Create `web/assets`, `web/transforms` and `web/cpresources` inside the DDEV container before `craft install`, so they exist on Linux too (Mutagen disabled), where Seomatic's install migration otherwise fails.
+
+### Changed
+- Ignore DDEV-generated build artifacts (`.ddev/.ddev-docker-compose-*.yaml`, `.ddev/.dbimageBuild/`, `.ddev/.webimageBuild/`) and per-developer local overrides (`.ddev/config.local.yaml`, `.ddev/docker-compose.*.local.yaml`, `.ddev/.env.*.local`) in `.gitignore`, so a clone stays clean without a locally generated `.ddev/.gitignore`.
+- Made `make install` portable across macOS and Linux: use `sed -i.bak` (with `.bak` cleanup) instead of the macOS-only `sed -i ''`, and POSIX `printf`/`read -r` prompts so they display under `dash` as well as macOS bash.
+- `make install` no longer runs `craft update all`, so a fresh install matches `composer.lock` and the committed project config instead of updating Craft and plugins (and leaving `composer.json`, `composer.lock` and `config/project/project.yaml` changed). Use `make update` to update deliberately.
+
 ## 5.3.0 - 2026-11-30
 
 ### Added
