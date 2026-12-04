@@ -68,7 +68,6 @@ install: ## [Setup] Full install (DDEV, Craft CMS, npm)
 		fi; \
 	fi; \
 	ddev exec php craft up --interactive=0
-	ddev exec php craft update all
 	ddev launch; \
 	echo "Install complete 🎉"
 
