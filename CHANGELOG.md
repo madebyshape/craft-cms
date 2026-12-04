@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## Unreleased
 
 ### Added
+- `make/*.mk` files are included by the `Makefile`, so projects can add their own commands without editing it. They're listed in `make help` like the built-in commands.
 - `VITE_DEV_SERVER_PUBLIC` support in `config/vite.php`, so remote/VM environments (e.g. dev servers behind a reverse proxy) can point browsers at the correct public Vite URL. `make share`/`make funnel` (`TAILSCALE_HOST`) and plain local DDEV are unaffected.
 
 ### Fixed

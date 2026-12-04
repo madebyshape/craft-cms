@@ -214,6 +214,17 @@ We've created a few commands to make development easier. All commands are run in
 | `make clean` | Reset vendor + node_modules |
 | `make clean-logs` | Clear log files |
 
+### Extra commands
+
+Any `make/*.mk` file is included by the `Makefile`, so a project can add its own commands without editing it. Tag each command with `## [Group] Description` to list it in `make help`, and add a new group with `GROUPS += Name`:
+
+```makefile
+GROUPS += Project
+
+hello: ## [Project] Say hello
+	@echo "Hello"
+```
+
 ## Fields
 
 Fields included in the project config, ready to add to entry types.
