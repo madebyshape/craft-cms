@@ -1,4 +1,4 @@
-dateModified: 1796058807
+dateModified: 1796379578
 email:
   fromEmail: $CRAFT_SYSTEM_EMAIL
   fromName: $CRAFT_SITE_NAME
@@ -98,7 +98,7 @@ plugins:
     edition: standard
     enabled: true
     licenseKey: null
-    schemaVersion: 4.0.118
+    schemaVersion: 4.0.119
     settings:
       ajaxTimeout: 10
       alertEmails: null
@@ -215,7 +215,7 @@ plugins:
   llm-ready:
     edition: standard
     enabled: true
-    schemaVersion: 1.5.0
+    schemaVersion: 1.6.0
     settings:
       enableUserAgentDetection: true
   mailgun:
