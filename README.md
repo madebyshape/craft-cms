@@ -133,7 +133,7 @@ Then, there are a few CLI commands ([See more](#cli-commands)) we've created tha
 make install
 ```
 
-As part of the install, Craft CMS and plugins are updated to their latest minor/patch versions (e.g. Formie `4.3.0` may become `4.10.0`, but never `5.x`). Commit the updated `composer.json`, `composer.lock` and `config/project/project.yaml` with your new project.
+As part of the install, Craft CMS and plugins are updated to their latest minor/patch versions (e.g. Formie `4.3.0` may become `4.10.0`, but never `5.x`). If the project has no Craft licence key yet, you'll be asked for an email address to request one. Commit the updated `composer.json`, `composer.lock` and `config/project/project.yaml` with your new project.
 
 ### 3. Starting Vite
 
