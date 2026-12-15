@@ -1,7 +1,7 @@
 columnSuffix: null
-handle: textCode
+handle: code
 instructions: null
-name: 'Text - Code'
+name: Code
 searchable: false
 settings:
   byteLimit: null

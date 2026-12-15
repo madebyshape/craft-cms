@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## Unreleased
 
 ### Added
+- Images - 2 Max (`imagesMaxOf2`) field, for up to two images from the Images volume.
+- Content Order (`contentOrder`) button group field, to choose Image → Text (`imageText`) or Text → Image (`textImage`).
+- Number (`number`) field, for a whole number of 0 or more.
+- Buttons (`buttons`) Matrix field, with a Button entry type holding a Link / Button.
+- Social Links (`socialLinks`) Matrix field, with a Social Link entry type holding a Social Platform (`socialPlatform`) dropdown and a URL.
+- Use Global Settings (`useGlobalSettings`) lightswitch field, to switch content between the Globals and a custom value on the entry.
 - `make update-major` command, to update Craft CMS and plugins including major versions.
 - `make/*.mk` files are included by the `Makefile`, so projects can add their own commands without editing it. They're listed in `make help` like the built-in commands.
 - `VITE_DEV_SERVER_PUBLIC` support in `config/vite.php`, so remote/VM environments (e.g. dev servers behind a reverse proxy) can point browsers at the correct public Vite URL. `make share`/`make funnel` (`TAILSCALE_HOST`) and plain local DDEV are unaffected.
@@ -15,6 +21,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Create `web/assets`, `web/transforms` and `web/cpresources` inside the DDEV container before `craft install`, so they exist on Linux too (Mutagen disabled), where Seomatic's install migration otherwise fails.
 
 ### Changed
+- Renamed the Images field to Images - Unlimited. Its handle is still `images`.
+- Renamed the Text - Code field to Code, and its handle from `textCode` to `code`.
 - Updated Craft CMS to 5.12.5, Blitz to 5.16.1, CKEditor to 5.11.0, Formie to 4.3.0 and LLM Ready to 1.16.3.
 - Allowed the `php-http/discovery` Composer plugin (required by Craft's new `mcp/sdk` dependency), so non-interactive `composer install` runs (e.g. Craft Cloud builds) don't fail.
 - Ignore DDEV-generated build artifacts (`.ddev/.ddev-docker-compose-*.yaml`, `.ddev/.dbimageBuild/`, `.ddev/.webimageBuild/`) and per-developer local overrides (`.ddev/config.local.yaml`, `.ddev/docker-compose.*.local.yaml`, `.ddev/.env.*.local`) in `.gitignore`, so a clone stays clean without a locally generated `.ddev/.gitignore`.

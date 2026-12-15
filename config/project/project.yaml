@@ -1,4 +1,4 @@
-dateModified: 1797339184
+dateModified: 1797341037
 email:
   fromEmail: $CRAFT_SYSTEM_EMAIL
   fromName: $CRAFT_SITE_NAME
@@ -45,6 +45,7 @@ fs:
 meta:
   __names__:
     0b199c11-0b79-4e4b-b931-f9c85e23a667: 'Link / Button' # Link / Button
+    0f24165b-9d1b-4dd5-b5e3-894b7446a187: 'Social Links' # Social Links
     1e8bf0d4-be2b-4c71-8c62-e6cbe9bc401d: Email # Email
     1efa8e6a-246d-4df2-ab65-bd818e013455: Videos # Videos
     1fca19db-a5b4-4b81-addd-5d2fa40bb83d: 'Link / Button - No Label' # Link / Button - No Label
@@ -66,18 +67,26 @@ meta:
     227dde1a-2b09-4cf9-bf24-3e21d8aaded5: 'Aspect Ratio' # Aspect Ratio
     453f9294-407d-405a-b73b-d5b63aec2eaa: SEO # SEO
     502c0610-e74d-4359-8524-5652307ada64: Padding # Padding
+    656ad8ef-dd41-4e66-8df3-8640ce7e3c8e: 'Use Global Settings' # Use Global Settings
+    665bc720-b132-405a-827f-1906debe2b62: Buttons # Buttons
+    2757cf41-a4ec-4049-a8e0-fa4167622c8c: 'Content Order' # Content Order
     4580bc09-b5c8-40a2-bff5-95f715403f50: Video # Video
-    13116ff7-bb9e-4f5b-989d-48a287e4b53c: 'Text - Code' # Text - Code
+    13116ff7-bb9e-4f5b-989d-48a287e4b53c: Code # Code
     41118d3a-a4e2-4b8e-8d11-b0a93f26deeb: 'Lightswitch - On' # Lightswitch - On
+    51242d58-39fb-465f-8717-80fb997e9ace: 'Images - 2 Max' # Images - 2 Max
     59046e31-cdf1-4741-8777-04ac38868c80: Archived # Archived
+    07481970-5309-4358-96b5-86e9917dffb8: 'Social Link' # Social Link
     13285537-5457-4f1f-ad8c-66fd187f8f09: 'Rich Text - Full' # Rich Text - Full
+    a82f05e7-a7bf-473d-b6de-cc41fbee6933: 'Social Platform' # Social Platform
     a326605a-6ab1-475e-a6fc-74696b52d745: 'Block Anchor' # Block Anchor
     b9ac68e1-d9f1-4007-843f-fde1e9f4921b: Files # Files
+    b5974cb1-37d5-49d6-bf9a-ae1f890b668a: Number # Number
     b72275f8-e604-45dc-8c5b-ed4775fd4738: 'Video - File' # Video - File
     bdf6317d-0df7-449f-a937-a1a274ffb106: 'Page - Blocks' # Page - Blocks
     c0203d6f-4eda-4753-879f-9c36db1c1a98: Date # Date
     c3b9838a-6581-409e-9730-3fecbd013c89: Phone # Phone
     c4ae9eab-9550-417e-91d6-56744bf5e189: 'Video - URL' # Video - URL
+    c27cd5b9-bef8-4cd3-b462-ff6118ffbc60: Button # Button
     c55ca0a9-4bd6-409b-afd8-c1884dafecd0: Team # Team
     cb6226c7-5901-41ed-ba28-a78b9504a3df: Images # Images
     d99bf7af-1eb1-4b77-814e-624eeec1a0e3: $CRAFT_SITE_NAME # $CRAFT_SITE_NAME

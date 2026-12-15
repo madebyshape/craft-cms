@@ -1,0 +1,60 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  aa6b8975-eff0-402d-821c-16bc352a6a88:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-12-15T12:00:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: a82f05e7-a7bf-473d-b6de-cc41fbee6933 # Social Platform
+            handle: null
+            instructions: null
+            label: Platform
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ff86d1ba-7744-4cc3-a068-eca796922d88
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-12-15T12:00:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 1fca19db-a5b4-4b81-addd-5d2fa40bb83d # Link / Button - No Label
+            handle: null
+            instructions: null
+            label: URL
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d9cbb4ec-cced-4ec7-ab36-eca815069586
+            userCondition: null
+            warning: null
+            width: 50
+        name: Content
+        uid: dbe9c259-744b-463c-8394-8f6f9fc3842d
+        userCondition: null
+    thumbFieldKey: null
+handle: socialLink
+hasTitleField: false
+icon: hashtag
+name: 'Social Link'
+showSlugField: false
+showStatusField: false
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

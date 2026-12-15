@@ -239,6 +239,7 @@ Fields included in the project config, ready to add to entry types.
 | Blocks | `blocks` | Matrix | Page builder used by the Page Blocks entry type |
 | Block Anchor | `blockAnchor` | Matrix Block Anchor | Name a block so it can be linked to with `#name` |
 | Padding | `padding` | Dropdown | Top & Bottom, Top, Bottom or None |
+| Content Order | `contentOrder` | Button Group | Image → Text (`imageText`, default) or Text → Image (`textImage`) |
 
 ### Text
 
@@ -247,7 +248,7 @@ Fields included in the project config, ready to add to entry types.
 | Heading | `heading` | CKEditor | |
 | Text | `text` | Plain Text | Single line |
 | Text - Multiline | `textMultiline` | Plain Text | Multiple lines |
-| Text - Code | `textCode` | Plain Text | Monospaced, for embed codes and snippets |
+| Code | `code` | Plain Text | Monospaced, for embed codes and snippets |
 | Rich Text - Simple | `richTextSimple` | CKEditor | Headings, bold, italic and links |
 | Rich Text - Full | `richTextFull` | CKEditor | Simple plus underline and lists |
 | Rich Text - Longform | `richTextLongform` | CKEditor | Full plus tables, embedded entries and source editing |
@@ -257,7 +258,8 @@ Fields included in the project config, ready to add to entry types.
 | Field | Handle | Type | Notes |
 | --- | --- | --- | --- |
 | Image | `image` | Assets | One image, from the Images volume |
-| Images | `images` | Assets | Multiple images, from the Images volume |
+| Images - 2 Max | `imagesMaxOf2` | Assets | Up to two images, from the Images volume |
+| Images - Unlimited | `images` | Assets | Any number of images, from the Images volume |
 | File | `file` | Assets | One file, from the Files volume |
 | Aspect Ratio | `aspectRatio` | Dropdown | Values match the named transforms in `config/imager-x-transforms.php` |
 | Video | `video` | Content Block | Video - Source, Video - File or Video - URL, Video Thumbnail and Aspect Ratio |
@@ -273,15 +275,20 @@ Fields included in the project config, ready to add to entry types.
 | Link / Button - No Label | `linkButtonNoLabel` | Link | Entry or URL, without a label |
 | Email | `email` | Link | Email address |
 | Phone | `phone` | Link | Phone number |
+| Buttons | `buttons` | Matrix | Any number of Button entries, each with a Link / Button |
+| Social Links | `socialLinks` | Matrix | Any number of Social Link entries, each with a Social Platform and a URL (Link / Button - No Label) |
+| Social Platform | `socialPlatform` | Dropdown | Apple Podcasts, Behance, Bluesky, Discord, Dribbble, Facebook, GitHub, Instagram, LinkedIn, Mastodon, Pinterest, Reddit, Snapchat, Spotify, Threads, TikTok, Twitch, Vimeo, WhatsApp, X or YouTube. Used in Social Links |
 
 ### Other
 
 | Field | Handle | Type | Notes |
 | --- | --- | --- | --- |
 | Date | `date` | Date | |
+| Number | `number` | Number | Whole number, 0 or more |
 | Form | `form` | Formie Forms | Pick a Formie form |
 | Lightswitch - On | `lightswitchOn` | Lightswitch | On by default |
 | Lightswitch - Off | `lightswitchOff` | Lightswitch | Off by default |
+| Use Global Settings | `useGlobalSettings` | Lightswitch | On (Global) by default. Off (Custom) to set the content on the entry instead |
 | SEO | `seo` | SEOmatic | Per-entry SEO settings |
 
 ## Nice to know
