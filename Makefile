@@ -1,4 +1,4 @@
-.PHONY: help prod dev install setup clean npm-install share funnel switch-branch import-on-empty l launch tp tableplus mp mailpit urls cms export-db snapshot restore snapshots logs
+.PHONY: help prod dev install update update-major setup clean npm-install share funnel switch-branch import-on-empty l launch tp tableplus mp mailpit urls cms export-db snapshot restore snapshots logs
 
 BRANCH := $(shell git rev-parse --abbrev-ref HEAD)
 PROJECT_BASE := $(shell grep -h '^name:' .ddev/config.yaml | awk '{print $$2}')
@@ -68,6 +68,7 @@ install: ## [Setup] Full install (DDEV, Craft CMS, npm)
 		fi; \
 	fi; \
 	ddev exec php craft up --interactive=0
+	ddev exec php craft update all --minor-only --interactive=0
 	ddev launch; \
 	echo "Install complete 🎉"
 
@@ -91,7 +92,10 @@ clean: ## [Maintenance] Reset vendor + node_modules
 clean-logs: ## [Maintenance] Clear log files
 	rm -rf storage/logs/*.log
 
-update: ## [Craft] Update Craft CMS + plugins
+update: ## [Craft] Update Craft CMS + plugins (minor/patch only)
+	ddev exec php craft update all --minor-only
+
+update-major: ## [Craft] Update Craft CMS + plugins, including major versions
 	ddev exec php craft update all
 
 pull-db: ## [Database] Pull remote database (Servd)
