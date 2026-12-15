@@ -14,6 +14,7 @@ This is a [Craft CMS 5.x](https://github.com/craftcms/cms) starter that [MadeByS
 -   [Production](#production)
 -   [CLI commands](#cli-commands)
 -   [Fields](#fields)
+-   [Tests](#tests)
 -   [Nice to know](#nice-to-know)
     -   [Switching branches](#switching-branches)
     -   [Device Testing with Tailscale](#device-testing-with-tailscale)
@@ -178,6 +179,7 @@ We've created a few commands to make development easier. All commands are run in
 | `make prod` | Build front-end assets for production |
 | `make start` | Start DDEV + Vite |
 | `make switch-branch <name>` | Switch branch with isolated DDEV project |
+| `make test` | Run smoke tests (Composer, Vite build, templates, pages) |
 | `make urls` | List all URLs (site, CMS, Vite, Mailpit, database) |
 
 ### Craft
@@ -269,6 +271,26 @@ Fields included in the project config, ready to add to entry types.
 | Lightswitch - On | `lightswitchOn` | Lightswitch | On by default |
 | Lightswitch - Off | `lightswitchOff` | Lightswitch | Off by default |
 | SEO | `seo` | SEOmatic | Per-entry SEO settings |
+
+## Tests
+
+Smoke tests check the starter still installs, builds and renders. Run them against your local DDEV project with:
+
+```shell
+make test
+```
+
+They check that:
+
+-   `composer.json` is valid and `composer.lock` is up to date
+-   the front-end builds with Vite and the manifest has the JS and CSS entry
+-   every Twig template compiles
+-   every section, page type (`_pages/types/`) and block type (`_blocks/`) has a template
+-   the control panel login returns 200 and a missing page returns 404
+-   the exception templates (404, error, offline) render
+-   a page with one of every block type returns 200 (the test page is created and deleted again)
+
+The same tests run on GitHub Actions (`.github/workflows/tests.yml`) for every push to `master` and every pull request. CI also does a fresh Craft install from project config and checks the database matches the YAML.
 
 ## Nice to know
 

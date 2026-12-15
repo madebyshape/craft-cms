@@ -1,4 +1,4 @@
-.PHONY: help prod dev install setup clean npm-install share funnel switch-branch import-on-empty l launch tp tableplus mp mailpit urls cms export-db snapshot restore snapshots logs
+.PHONY: help prod dev install setup clean npm-install share funnel switch-branch import-on-empty l launch tp tableplus mp mailpit urls cms export-db snapshot restore snapshots logs test
 
 BRANCH := $(shell git rev-parse --abbrev-ref HEAD)
 PROJECT_BASE := $(shell grep -h '^name:' .ddev/config.yaml | awk '{print $$2}')
@@ -108,6 +108,9 @@ snapshots: ## [Database] List DDEV database snapshots
 logs: ## [Development] Follow today's Craft logs (web, console, queue)
 	@echo "Following Craft logs for $$(date +%Y-%m-%d) (Ctrl+C to stop)..."
 	@tail -n 30 -F $(addprefix storage/logs/,$(addsuffix -$(shell date +%Y-%m-%d).log,web console queue)) 2>/dev/null
+
+test: ## [Development] Run smoke tests (Composer, Vite build, templates, pages)
+	ddev exec bash tests/run.sh
 
 up: ## [Craft] Apply project config + migrations
 	ddev exec php craft up --interactive=0

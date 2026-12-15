@@ -1,0 +1,71 @@
+name: Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    name: Smoke tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up DDEV
+        uses: ddev/github-action-setup-ddev@v1
+        with:
+          autostart: false
+
+      - name: Start DDEV
+        run: |
+          # Mutagen only helps on macOS; in CI it just slows the start down.
+          echo "performance_mode: none" > .ddev/config.ci.yaml
+          ddev start
+
+      - name: Install dependencies
+        run: |
+          ddev composer install --no-interaction --no-progress
+          ddev exec -- npm ci --include=optional --legacy-peer-deps --no-audit --no-fund
+
+      - name: Create .env
+        run: |
+          cp .env.example.dev .env
+          sed -i \
+            -e 's|^CRAFT_SITE_NAME=.*|CRAFT_SITE_NAME="Craft CMS Starter"|' \
+            -e 's|^CRAFT_SYSTEM_EMAIL=.*|CRAFT_SYSTEM_EMAIL="ci@example.com"|' \
+            -e 's|^PRIMARY_SITE_URL=.*|PRIMARY_SITE_URL="https://craft-cms.ddev.site:8443"|' \
+            .env
+          ddev exec php craft setup/keys
+
+      - name: Install Craft from project config
+        run: |
+          ddev exec php craft install --interactive=0 \
+            --username=admin \
+            --email=ci@example.com \
+            --password="$(openssl rand -hex 16)" \
+            --site-name='$CRAFT_SITE_NAME' \
+            --site-url='$PRIMARY_SITE_URL' \
+            --language=en-GB
+
+      - name: Project config matches the database
+        run: |
+          ddev exec php craft up --interactive=0
+          diff=$(ddev exec php craft project-config/diff --color=0)
+          echo "$diff"
+          grep -q "No pending project config YAML changes" <<< "$diff"
+
+      - name: Smoke tests
+        run: ddev exec bash tests/run.sh
+
+      - name: Craft logs
+        if: failure()
+        run: tail -n 200 storage/logs/*.log || true

@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Added
+- Smoke tests (`make test`) for the Composer files, Vite build, Twig templates, block and page templates, and page responses.
+- GitHub Actions workflow that installs Craft from project config and runs the smoke tests on every push to `master` and every pull request.
+
 ## 5.3.0 - 2026-11-30
 
 ### Added
