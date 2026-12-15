@@ -1,0 +1,15 @@
+columnSuffix: null
+handle: useGlobalSettings
+instructions: 'Use the settings set in Globals for this content.'
+name: 'Use Global Settings'
+searchable: false
+settings:
+  default: true
+  offLabel: Custom
+  onLabel: Global
+  showLabelsInCards: false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Lightswitch
+warning: null
