@@ -133,6 +133,8 @@ Then, there are a few CLI commands ([See more](#cli-commands)) we've created tha
 make install
 ```
 
+As part of the install, Craft CMS and plugins are updated to their latest minor/patch versions (e.g. Formie `4.3.0` may become `4.10.0`, but never `5.x`). Commit the updated `composer.json`, `composer.lock` and `config/project/project.yaml` with your new project.
+
 ### 3. Starting Vite
 
 Once step 2 has successfully completed, start Vite for front-end tooling:
@@ -185,7 +187,8 @@ We've created a few commands to make development easier. All commands are run in
 | Command | Description |
 | --- | --- |
 | `make up` | Apply project config + migrations |
-| `make update` | Update Craft CMS + plugins |
+| `make update` | Update Craft CMS + plugins (minor/patch only, no major versions) |
+| `make update-major` | Update Craft CMS + plugins, including major versions |
 | `make update-search-index` | Rebuild search index |
 
 ### Database
