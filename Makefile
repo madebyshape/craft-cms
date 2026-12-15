@@ -192,3 +192,10 @@ import-on-empty:
 	else \
 		echo "Database has $$TABLES tables — skipping import."; \
 	fi
+
+# Extra commands
+# Every make/*.mk file is included, so a project can add its own commands
+# without editing this Makefile. Tag them `## [Group] Description` to list them
+# in `make help`, and add a new group with `GROUPS += Name`.
+
+-include make/*.mk
