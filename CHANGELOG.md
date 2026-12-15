@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 - Renamed the Images field to Images - Unlimited. Its handle is still `images`.
+- Renamed the Text - Code field to Code, and its handle from `textCode` to `code`.
 - Updated Craft CMS to 5.12.5, Blitz to 5.16.1, CKEditor to 5.11.0, Formie to 4.3.0 and LLM Ready to 1.16.3.
 - Allowed the `php-http/discovery` Composer plugin (required by Craft's new `mcp/sdk` dependency), so non-interactive `composer install` runs (e.g. Craft Cloud builds) don't fail.
 - Ignore DDEV-generated build artifacts (`.ddev/.ddev-docker-compose-*.yaml`, `.ddev/.dbimageBuild/`, `.ddev/.webimageBuild/`) and per-developer local overrides (`.ddev/config.local.yaml`, `.ddev/docker-compose.*.local.yaml`, `.ddev/.env.*.local`) in `.gitignore`, so a clone stays clean without a locally generated `.ddev/.gitignore`.

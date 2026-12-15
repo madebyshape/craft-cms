@@ -248,7 +248,7 @@ Fields included in the project config, ready to add to entry types.
 | Heading | `heading` | CKEditor | |
 | Text | `text` | Plain Text | Single line |
 | Text - Multiline | `textMultiline` | Plain Text | Multiple lines |
-| Text - Code | `textCode` | Plain Text | Monospaced, for embed codes and snippets |
+| Code | `code` | Plain Text | Monospaced, for embed codes and snippets |
 | Rich Text - Simple | `richTextSimple` | CKEditor | Headings, bold, italic and links |
 | Rich Text - Full | `richTextFull` | CKEditor | Simple plus underline and lists |
 | Rich Text - Longform | `richTextLongform` | CKEditor | Full plus tables, embedded entries and source editing |
