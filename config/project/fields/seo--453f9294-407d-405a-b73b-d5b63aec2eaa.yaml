@@ -20,6 +20,8 @@ settings:
   sitemapTabEnabled: ''
   twitterEnabledFields: ''
   twitterTabEnabled: ''
+tip: null
 translationKeyFormat: null
 translationMethod: none
 type: nystudio107\seomatic\fields\SeoSettings
+warning: null

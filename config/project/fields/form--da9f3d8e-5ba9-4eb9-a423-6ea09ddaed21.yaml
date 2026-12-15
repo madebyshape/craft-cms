@@ -17,6 +17,8 @@ settings:
   targetSiteId: null
   validateRelatedElements: false
   viewMode: list
+tip: null
 translationKeyFormat: null
 translationMethod: none
 type: verbb\formie\fields\Forms
+warning: null

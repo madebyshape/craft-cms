@@ -74,6 +74,8 @@ settings:
         -
           - default
           - ''
+tip: null
 translationKeyFormat: null
 translationMethod: none
 type: craft\fields\Dropdown
+warning: null

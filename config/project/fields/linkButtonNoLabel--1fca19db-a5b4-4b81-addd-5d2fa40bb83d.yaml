@@ -41,6 +41,8 @@ settings:
   types:
     - entry
     - url
+tip: null
 translationKeyFormat: null
 translationMethod: none
 type: craft\fields\Link
+warning: null

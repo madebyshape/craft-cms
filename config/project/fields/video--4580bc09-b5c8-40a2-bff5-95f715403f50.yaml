@@ -35,6 +35,9 @@ settings:
                             8:
                               - width
                               - 100
+                            9:
+                              - dateAdded
+                              - '2026-12-15T12:53:04+00:00'
                             10:
                               - uid
                               - a541ed3b-d79d-4764-b8c6-00f8dc3bc980
@@ -52,6 +55,9 @@ settings:
                             8:
                               - width
                               - 100
+                            9:
+                              - dateAdded
+                              - '2026-12-15T12:53:04+00:00'
                             10:
                               - uid
                               - c12fb516-68c2-482d-8ac9-ae639ac0debc
@@ -86,6 +92,9 @@ settings:
                             8:
                               - width
                               - 100
+                            9:
+                              - dateAdded
+                              - '2026-12-15T12:53:04+00:00'
                             10:
                               - uid
                               - 195f33d3-4993-4123-91da-68469a09e754
@@ -146,6 +155,9 @@ settings:
                             8:
                               - width
                               - 100
+                            9:
+                              - dateAdded
+                              - '2026-12-15T12:53:04+00:00'
                             10:
                               - uid
                               - d314722a-ddf9-4fa0-a617-8e75f559643c

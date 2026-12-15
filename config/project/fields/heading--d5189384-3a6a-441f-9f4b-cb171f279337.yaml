@@ -38,6 +38,8 @@ settings:
     - italic
     - link
   wordLimit: null
+tip: null
 translationKeyFormat: null
 translationMethod: none
 type: craft\ckeditor\Field
+warning: null

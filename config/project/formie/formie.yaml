@@ -159,6 +159,10 @@ fieldPalette:
           enabled: false
           fieldClass: verbb\formie\fields\Tags
           label: null
+        -
+          enabled: true
+          fieldClass: verbb\formie\fields\Users
+          label: null
       handle: element
       name: 'Element Fields'
       uid: eb0f2d01-f49f-4078-9627-bb7eb5f76128
