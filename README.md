@@ -363,7 +363,7 @@ ddev launch
 
 Plugin license keys are never committed to this framework repo. A pre-commit hook (`.githooks/pre-commit`) replaces any `licenseKey` in `config/project/*.yaml` with `null`, both in the commit and in the YAML file itself. Environment variable references (e.g. `$BLITZ_LICENSE_KEY`) are kept.
 
-This only happens when the repo's `origin` remote is `madebyshape/craft-cms`. Projects built from it keep their license keys, so they're committed and deployed as normal. If you cloned the framework to start a project, point `origin` at the project's own repo before committing keys:
+This only happens when the repo's `origin` remote is named `craft-cms` or `craft-cms-studio` (set in `FRAMEWORK_REPOS` in the hook). Projects built from it keep their license keys, so they're committed and deployed as normal. If you cloned the framework to start a project, point `origin` at the project's own repo before committing keys:
 
 ```shell
 git remote set-url origin git@github.com:madebyshape/<project>.git
