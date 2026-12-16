@@ -16,7 +16,7 @@
 set -euo pipefail
 
 # Only strip license keys in the framework repos, not in projects built from them.
-FRAMEWORK_REPOS='craft-cms|craft-cms-studio'
+FRAMEWORK_REPOS='craft-cms(-.*)?'
 REPO_NAME=$( (git remote get-url origin 2>/dev/null || true) | sed -E 's#\.git/?$##; s#/$##; s#.*[/:]##')
 STRIP_KEYS=false
 if printf '%s\n' "$REPO_NAME" | grep -qixE "$FRAMEWORK_REPOS"; then
