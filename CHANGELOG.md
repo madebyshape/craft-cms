@@ -26,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Create `web/assets`, `web/transforms` and `web/cpresources` inside the DDEV container before `craft install`, so they exist on Linux too (Mutagen disabled), where Seomatic's install migration otherwise fails.
 
 ### Changed
+- The pre-commit hook only strips plugin license keys in the `madebyshape/craft-cms` framework repo (checked against the `origin` remote). Projects built from it now keep their keys. The Solo-to-Team edition fix still runs everywhere.
 - Renamed the Images field to Images - Unlimited. Its handle is still `images`.
 - Renamed the Text - Code field to Code, and its handle from `textCode` to `code`.
 - Updated Craft CMS to 5.12.5, Blitz to 5.16.1, CKEditor to 5.11.0, Formie to 4.3.0 and LLM Ready to 1.16.3.
