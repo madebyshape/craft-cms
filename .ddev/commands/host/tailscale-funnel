@@ -66,6 +66,9 @@ cleanup() {
     echo ""
     echo "Stopping Tailscale funnel..."
     tailscale funnel --https 8443 off 2>/dev/null
+    # Drop TAILSCALE_HOST, so Vite and Craft go back to the local DDEV URLs.
+    rm -f "$CONFIG_FILE"
+    ddev restart
 }
 trap cleanup EXIT
 

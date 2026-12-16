@@ -1,10 +1,18 @@
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
 import ViteRestart from "vite-plugin-restart";
 import tailwindcss from "@tailwindcss/vite";
+import { loadEnv } from "vite";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { faviconsPlugin } from "vite-plugin-favicons";
 import copy from "rollup-plugin-copy";
+
+// Same Vite dev server URL as `devServerPublic` in config/vite.php.
+const env = { ...loadEnv("", process.cwd(), ""), ...process.env };
+const devServerPublic = (
+	env.VITE_DEV_SERVER_PUBLIC ||
+	(env.TAILSCALE_HOST ? `https://${env.TAILSCALE_HOST}:8443` : `${(env.PRIMARY_SITE_URL || "http://localhost").replace(/:\d+/, "")}:3000`)
+).replace(/\/$/, "");
 
 export default ({ command }) => ({
 	base: command === "serve" ? "" : `${process.env.CRAFT_CLOUD_ARTIFACT_BASE_URL || ""}/dist/`,
@@ -29,7 +37,7 @@ export default ({ command }) => ({
 			strict: false,
 		},
 		host: "0.0.0.0",
-		origin: "http://localhost:3000",
+		origin: devServerPublic,
 		port: 3000,
 		strictPort: true,
 		cors: true,

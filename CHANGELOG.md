@@ -18,6 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `VITE_DEV_SERVER_PUBLIC` support in `config/vite.php`, so remote/VM environments (e.g. dev servers behind a reverse proxy) can point browsers at the correct public Vite URL. `make share`/`make funnel` (`TAILSCALE_HOST`) and plain local DDEV are unaffected.
 
 ### Fixed
+- Images in CSS (e.g. `url("/images/bg.png")`) not loading during `make dev`, because Vite prefixed them with `http://localhost:3000`, which the browser can't reach in DDEV. Vite's `server.origin` now uses the same dev server URL as `devServerPublic` in `config/vite.php`.
+- Stopping `make share` or `make funnel` now removes `.ddev/config.tailscale.yaml` and restarts DDEV, so `TAILSCALE_HOST` no longer stays set and points Vite and Craft at a Tailscale URL that has stopped.
 - `make dev` now copies `src/public/` to `web/dist/` on start, and copies new and changed files while it runs (using `rollup-plugin-copy`). Previously Vite only served them from memory, so `/dist/...` paths and `craft.vite.inline('@webroot/dist/...')` were missing or stale until `make prod`.
 - Fonts in `_components/fonts.twig` use `craft.vite.asset(path, true)` instead of hard-coded `/dist/fonts/` paths, so they load from the Vite dev server in dev and from the artifact URL on Craft Cloud.
 - Create `web/assets`, `web/transforms` and `web/cpresources` inside the DDEV container before `craft install`, so they exist on Linux too (Mutagen disabled), where Seomatic's install migration otherwise fails.
