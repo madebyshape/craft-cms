@@ -2,7 +2,8 @@
    Font loading — modern pattern (woff2 only, preload + font-display: swap).
 
    Add your fonts to the map below and drop the matching `.woff2` files in
-   `src/public/fonts/` (served from `/dist/fonts/` after the Vite build).
+   `src/public/fonts/`. `craft.vite.asset(path, true)` gives the Vite dev server URL during
+   `make dev` and the `/dist/fonts/` URL (or the Craft Cloud artifact URL) in production.
    Only list fonts that are needed for the initial render here — every entry is
    preloaded, so keep it to your critical above-the-fold weights.
 
@@ -20,7 +21,7 @@
 {# Preload critical font files first so the browser can fetch them early. #}
 {% for family, faces in fonts %}
     {% for font in faces %}
-        <link rel="preload" href="/dist/fonts/{{ font.file }}.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+        <link rel="preload" href="{{ craft.vite.asset('fonts/' ~ font.file ~ '.woff2', true) }}" as="font" type="font/woff2" crossorigin="anonymous">
     {% endfor %}
 {% endfor %}
 
@@ -30,7 +31,7 @@
             {% for font in faces %}
                 @font-face {
                     font-family: "{{ family }}";
-                    src: url("/dist/fonts/{{ font.file }}.woff2") format("woff2");
+                    src: url("{{ craft.vite.asset('fonts/' ~ font.file ~ '.woff2', true) }}") format("woff2");
                     font-weight: {{ font.weight }};
                     font-style: {{ font.style }};
                     font-display: swap;

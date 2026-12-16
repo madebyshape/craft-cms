@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { faviconsPlugin } from "vite-plugin-favicons";
+import copy from "rollup-plugin-copy";
 
 export default ({ command }) => ({
 	base: command === "serve" ? "" : `${process.env.CRAFT_CLOUD_ARTIFACT_BASE_URL || ""}/dist/`,
@@ -70,5 +71,17 @@ export default ({ command }) => ({
 			},
 		},
 		ViteImageOptimizer({}),
+		{
+			...copy({
+				targets: [{ src: "src/public/*", dest: "web/dist" }],
+				hook: "buildStart",
+				copySync: true,
+			}),
+			apply: "serve",
+			configureServer(server) {
+				const plugin = server.config.plugins.find((p) => p.name === "copy");
+				server.watcher.on("all", (event, file) => file.includes("/src/public/") && plugin.buildStart());
+			},
+		},
 	],
 });

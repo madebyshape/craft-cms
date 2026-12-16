@@ -143,6 +143,18 @@ Once step 2 has successfully completed, start Vite for front-end tooling:
 make dev
 ```
 
+### Static files (images, fonts, favicons)
+
+Put files that aren't imported by CSS or JS (logos, fonts, PDFs) in `src/public/`. `make prod` copies them to `web/dist/`, and so does `make dev`: on start, it copies everything across, then copies files across as you add or change them. Deleted files are removed from `web/dist/` on the next `make prod`.
+
+Link to them in Twig with `craft.vite.asset()` and `true` as the second argument, without the `src/public/` prefix:
+
+```twig
+<img src="{{ craft.vite.asset('images/logo.svg', true) }}" alt="">
+```
+
+This gives the Vite dev server URL while `make dev` is running, and `/dist/images/logo.svg` (or the Craft Cloud artifact URL) otherwise. Avoid hard-coding `/dist/...`, as it breaks on Craft Cloud.
+
 ## Production
 
 When you're ready to go live, make sure you have `npm` installed on the server, then run the production command to minify, compress and build the front-end assets:
