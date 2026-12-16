@@ -37,6 +37,13 @@ if [ -z "$TAILSCALE_HOSTNAME" ]; then
     exit 1
 fi
 
+# Free the ports this uses, if another project is already shared on them
+PORTS_IN_USE=$(tailscale serve status --json 2>/dev/null | python3 -c "import sys,json; print(' '.join(p for p in (k.rsplit(':',1)[-1] for k in (json.load(sys.stdin).get('Web') or {})) if p in ('443','8443')))" 2>/dev/null)
+for PORT in $PORTS_IN_USE; do
+    echo "Stopping the existing Tailscale share on port ${PORT}..."
+    tailscale serve --https="${PORT}" off
+done
+
 # Register Tailscale hostname with DDEV router and set TAILSCALE_HOST env var
 CONFIG_FILE="${DDEV_APPROOT}/.ddev/config.tailscale.yaml"
 NEEDS_RESTART=false
