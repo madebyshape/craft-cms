@@ -1,4 +1,4 @@
-dateModified: 1797341037
+dateModified: 1798738713
 email:
   fromEmail: $CRAFT_SYSTEM_EMAIL
   fromName: $CRAFT_SITE_NAME
@@ -99,7 +99,7 @@ plugins:
   blitz:
     edition: standard
     enabled: true
-    licenseKey: null
+    licenseKey: $BLITZ_LICENSE_KEY
     schemaVersion: 5.16.0
   ckeditor:
     edition: standard
@@ -108,7 +108,7 @@ plugins:
   formie:
     edition: standard
     enabled: true
-    licenseKey: null
+    licenseKey: $FORMIE_LICENSE_KEY
     schemaVersion: 4.0.121
     settings:
       ajaxTimeout: 10
@@ -217,7 +217,7 @@ plugins:
   imager-x:
     edition: lite
     enabled: true
-    licenseKey: null
+    licenseKey: $IMAGER_X_LICENSE_KEY
     schemaVersion: 4.0.0
   imager-x-craft-cloud-transformer:
     edition: standard
@@ -237,6 +237,10 @@ plugins:
     edition: standard
     enabled: true
     schemaVersion: 1.0.0
+    settings:
+      allowCustomAnchors: '1'
+      anchorPrefix: blockIdAnchor
+      useLegacySeparator: '0'
   minify:
     edition: standard
     enabled: true
@@ -248,7 +252,7 @@ plugins:
   seomatic:
     edition: standard
     enabled: true
-    licenseKey: null
+    licenseKey: $SEOMATIC_LICENSE_KEY
     schemaVersion: 3.0.13
   servd-asset-storage:
     edition: standard
