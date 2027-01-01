@@ -7,7 +7,6 @@ settings:
   advancedFields:
     - target
     - ariaLabel
-    - urlSuffix
   fullGraphqlData: false
   maxLength: 255
   showLabelField: false
