@@ -26,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Create `web/assets`, `web/transforms` and `web/cpresources` inside the DDEV container before `craft install`, so they exist on Linux too (Mutagen disabled), where Seomatic's install migration otherwise fails.
 
 ### Changed
+- Removed `disabledFields` from `config/formie.php`. Formie 4 ignores it once a field palette is saved in project config, so choose which fields are available in Formie's field palette settings instead. Turned off the Users field there, as the old list intended.
 - The pre-commit hook only strips plugin license keys in the framework repos, `craft-cms` and `craft-cms-*` such as `craft-cms-studio` (checked against the `origin` remote's repo name). Projects built from it now keep their keys. The Solo-to-Team edition fix still runs everywhere.
 - Renamed the Images field to Images - Unlimited. Its handle is still `images`.
 - Renamed the Text - Code field to Code, and its handle from `textCode` to `code`.
