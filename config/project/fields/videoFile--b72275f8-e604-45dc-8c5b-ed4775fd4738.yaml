@@ -22,6 +22,43 @@ settings:
   restrictedDefaultUploadSubpath: null
   restrictedLocationSource: 'volume:cb6226c7-5901-41ed-ba28-a78b9504a3df' # Images
   restrictedLocationSubpath: null
+  selectionCondition:
+    __assoc__:
+      -
+        - elementType
+        - craft\elements\Asset
+      -
+        - fieldContext
+        - global
+      -
+        - class
+        - craft\elements\conditions\assets\AssetCondition
+      -
+        - conditionRules
+        -
+          -
+            __assoc__:
+              -
+                - class
+                - craft\elements\conditions\assets\FileSizeConditionRule
+              -
+                - uid
+                - c2f87aaa-eb24-4b01-bdb8-07c478380152
+              -
+                - operator
+                - '<'
+              -
+                - value
+                - '10'
+              -
+                - maxValue
+                - ''
+              -
+                - step
+                - 1
+              -
+                - unit
+                - MB
   selectionLabel: 'Add video'
   showSearchInput: true
   showSiteMenu: true

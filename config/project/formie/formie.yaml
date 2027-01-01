@@ -160,7 +160,7 @@ fieldPalette:
           fieldClass: verbb\formie\fields\Tags
           label: null
         -
-          enabled: true
+          enabled: false
           fieldClass: verbb\formie\fields\Users
           label: null
       handle: element

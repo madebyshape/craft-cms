@@ -18,6 +18,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `VITE_DEV_SERVER_PUBLIC` support in `config/vite.php`, so remote/VM environments (e.g. dev servers behind a reverse proxy) can point browsers at the correct public Vite URL. `make share`/`make funnel` (`TAILSCALE_HOST`) and plain local DDEV are unaffected.
 
 ### Fixed
+- Link / Button and Link / Button - No Label now have the URL Suffix option, which the Block Anchor instructions tell editors to use to link to a block.
+- Link / Button now lists sections and entries the editor doesn't have permission to view, as Link / Button - No Label already did, so they can still be linked to.
+- Video - File now enforces its 10MB limit. Previously it was only mentioned in the instructions, and larger files could be uploaded or selected.
 - `make share` and `make funnel` now stop any existing Tailscale share on ports 443 and 8443 (e.g. from another project) before starting, instead of failing with `listener already exists for port 443`.
 - Images in CSS (e.g. `url("/images/bg.png")`) not loading during `make dev`, because Vite prefixed them with `http://localhost:3000`, which the browser can't reach in DDEV. Vite's `server.origin` now uses the same dev server URL as `devServerPublic` in `config/vite.php`.
 - Stopping `make share` or `make funnel` now removes `.ddev/config.tailscale.yaml` and restarts DDEV, so `TAILSCALE_HOST` no longer stays set and points Vite and Craft at a Tailscale URL that has stopped.
@@ -28,6 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 - Blitz, Formie, Imager X and SEOmatic license keys are read from `.env` (e.g. `$BLITZ_LICENSE_KEY`), so they're never saved in project config.
 - Turned on custom anchors in Matrix Block Anchor. Previously, anchor names typed by editors were ignored.
+- Removed `disabledFields` from `config/formie.php`. Formie 4 ignores it once a field palette is saved in project config, so choose which fields are available in Formie's field palette settings instead. Turned off the Users field there, as the old list intended.
 - The pre-commit hook only strips plugin license keys in the framework repos, `craft-cms` and `craft-cms-*` such as `craft-cms-studio` (checked against the `origin` remote's repo name). Projects built from it now keep their keys. The Solo-to-Team edition fix still runs everywhere.
 - Renamed the Images field to Images - Unlimited. Its handle is still `images`.
 - Renamed the Text - Code field to Code, and its handle from `textCode` to `code`.
