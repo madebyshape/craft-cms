@@ -361,20 +361,9 @@ ddev launch
 
 ### License keys
 
-Plugin license keys live in `.env`, which isn't committed. Project config only references them:
+Plugin license keys are never committed to this framework repo. A pre-commit hook (`.githooks/pre-commit`) replaces any `licenseKey` in `config/project/*.yaml` with `null`, both in the commit and in the YAML file itself. Environment variable references (e.g. `$BLITZ_LICENSE_KEY`) are kept.
 
-| Plugin | Variable |
-| --- | --- |
-| Blitz | `BLITZ_LICENSE_KEY` |
-| Formie | `FORMIE_LICENSE_KEY` |
-| Imager X | `IMAGER_X_LICENSE_KEY` |
-| SEOmatic | `SEOMATIC_LICENSE_KEY` |
-
-Keep the variables in `.env` even when they're empty, so Craft saves new keys there instead of in project config. Set the same variables on staging and production. For another paid plugin, add a variable to `.env` and enter its name (e.g. `$MY_PLUGIN_LICENSE_KEY`) as the license key in **Settings → Plugins**.
-
-As a safety net, a pre-commit hook (`.githooks/pre-commit`) replaces any `licenseKey` in `config/project/*.yaml` with `null`, both in the commit and in the YAML file itself. Environment variable references (e.g. `$BLITZ_LICENSE_KEY`) are kept.
-
-This only happens when the repo's `origin` remote is named `craft-cms` or `craft-cms-*`, e.g. `craft-cms-studio` (set in `FRAMEWORK_REPOS` in the hook). In projects built from it, the hook leaves license keys alone, so check that none have been saved in project config before you commit. If you cloned the framework to start a project, point `origin` at the project's own repo:
+This only happens when the repo's `origin` remote is named `craft-cms` or `craft-cms-*`, e.g. `craft-cms-studio` (set in `FRAMEWORK_REPOS` in the hook). Projects built from it keep their license keys, so they're committed and deployed as normal. If you cloned the framework to start a project, point `origin` at the project's own repo before committing keys:
 
 ```shell
 git remote set-url origin git@github.com:madebyshape/<project>.git

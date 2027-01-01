@@ -7,7 +7,6 @@ settings:
   advancedFields:
     - target
     - ariaLabel
-    - urlSuffix
   fullGraphqlData: false
   maxLength: 255
   showLabelField: true
@@ -36,12 +35,6 @@ settings:
             -
               - sources
               - '*'
-            -
-              - showUnpermittedSections
-              - '1'
-            -
-              - showUnpermittedEntries
-              - '1'
       -
         - url
         -
